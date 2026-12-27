@@ -20,5 +20,7 @@ test4:
 	$(PY) -m pytest -q step4_agents
 test5:
 	$(PY) -m pytest -q step5_orchestration
+test6:
+	$(PY) -m pytest -q step6_tokens
 test:
-	$(PY) -m pytest -q step1_playbooks step2_runner step3_mcp step4_agents step5_orchestration
+	$(PY) -m pytest -q step1_playbooks step2_runner step3_mcp step4_agents step5_orchestration step6_tokens

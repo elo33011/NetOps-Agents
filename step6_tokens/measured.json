@@ -1,0 +1,374 @@
+{
+ "task": "Branch users cannot reach the servers. Find the cause.",
+ "runs_per_scenario": 3,
+ "rows": [
+  {
+   "name": "baseline",
+   "change": "nothing, the step 4 agent as it is",
+   "model": "claude-sonnet-5-6",
+   "input_tokens": 21531,
+   "cache_read": 16142,
+   "output_tokens": 3081,
+   "requests": 5,
+   "tool_calls": 10,
+   "seconds": 28,
+   "cost_usd": 0.0539602,
+   "correct": 3,
+   "runs": 3
+  },
+  {
+   "name": "tighter instructions",
+   "change": "fewer requests, state before configs, short report",
+   "model": "claude-sonnet-5-6",
+   "input_tokens": 27857,
+   "cache_read": 23544,
+   "output_tokens": 2158,
+   "requests": 6,
+   "tool_calls": 12,
+   "seconds": 24,
+   "cost_usd": 0.047288399999999994,
+   "correct": 3,
+   "runs": 3
+  },
+  {
+   "name": "low effort",
+   "change": "--effort low",
+   "model": "claude-sonnet-5-6",
+   "input_tokens": 20913,
+   "cache_read": 15653,
+   "output_tokens": 2906,
+   "requests": 5,
+   "tool_calls": 10,
+   "seconds": 25,
+   "cost_usd": 0.0489353,
+   "correct": 3,
+   "runs": 3
+  },
+  {
+   "name": "smaller model",
+   "change": "--model haiku",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 22015,
+   "cache_read": 16417,
+   "output_tokens": 5054,
+   "requests": 5,
+   "tool_calls": 10,
+   "seconds": 30,
+   "cost_usd": 0.00380455,
+   "correct": 3,
+   "runs": 3
+  },
+  {
+   "name": "instructions + smaller model",
+   "change": "both of the above",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 22788,
+   "cache_read": 16890,
+   "output_tokens": 2796,
+   "requests": 5,
+   "tool_calls": 9,
+   "seconds": 19,
+   "cost_usd": 0.00268734,
+   "correct": 1,
+   "runs": 3
+  }
+ ],
+ "runs": [
+  {
+   "scenario": "baseline",
+   "input_per_request": [
+    2193,
+    2279,
+    2933,
+    5814,
+    8006
+   ],
+   "missed": [],
+   "input_tokens": 21225,
+   "cache_read": 16142,
+   "output_tokens": 3046,
+   "requests": 5,
+   "cost_usd": 0.0523862,
+   "seconds": 27,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "baseline",
+   "input_per_request": [
+    2193,
+    2279,
+    2933,
+    5572,
+    7903,
+    8941
+   ],
+   "missed": [],
+   "input_tokens": 29821,
+   "cache_read": 23801,
+   "output_tokens": 3359,
+   "requests": 6,
+   "cost_usd": 0.0600261,
+   "seconds": 32,
+   "tool_calls": 11
+  },
+  {
+   "scenario": "baseline",
+   "input_per_request": [
+    2193,
+    2279,
+    2933,
+    5814,
+    8312
+   ],
+   "missed": [],
+   "input_tokens": 21531,
+   "cache_read": 16142,
+   "output_tokens": 3081,
+   "requests": 5,
+   "cost_usd": 0.0539602,
+   "seconds": 28,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "tighter instructions",
+   "input_per_request": [
+    2256,
+    2342,
+    2996,
+    5039,
+    7309
+   ],
+   "missed": [],
+   "input_tokens": 19942,
+   "cache_read": 13364,
+   "output_tokens": 1966,
+   "requests": 5,
+   "cost_usd": 0.047288399999999994,
+   "seconds": 20,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "tighter instructions",
+   "input_per_request": [
+    2256,
+    2342,
+    2996,
+    5039,
+    6937,
+    8287
+   ],
+   "missed": [],
+   "input_tokens": 27857,
+   "cache_read": 24597,
+   "output_tokens": 2339,
+   "requests": 6,
+   "cost_usd": 0.0388657,
+   "seconds": 24,
+   "tool_calls": 13
+  },
+  {
+   "scenario": "tighter instructions",
+   "input_per_request": [
+    2256,
+    2342,
+    2996,
+    5039,
+    7927,
+    8950
+   ],
+   "missed": [],
+   "input_tokens": 29510,
+   "cache_read": 23544,
+   "output_tokens": 2158,
+   "requests": 6,
+   "cost_usd": 0.0477744,
+   "seconds": 24,
+   "tool_calls": 12
+  },
+  {
+   "scenario": "low effort",
+   "input_per_request": [
+    2193,
+    2279,
+    2933,
+    5572,
+    8142
+   ],
+   "missed": [],
+   "input_tokens": 21119,
+   "cache_read": 14509,
+   "output_tokens": 2931,
+   "requests": 5,
+   "cost_usd": 0.05718089999999999,
+   "seconds": 26,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "low effort",
+   "input_per_request": [
+    2193,
+    2279,
+    2933,
+    5325,
+    7708
+   ],
+   "missed": [],
+   "input_tokens": 20438,
+   "cache_read": 15653,
+   "output_tokens": 2825,
+   "requests": 5,
+   "cost_usd": 0.0489353,
+   "seconds": 25,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "low effort",
+   "input_per_request": [
+    2193,
+    2279,
+    2933,
+    5572,
+    7936
+   ],
+   "missed": [],
+   "input_tokens": 20913,
+   "cache_read": 18539,
+   "output_tokens": 2906,
+   "requests": 5,
+   "cost_usd": 0.04038989999999999,
+   "seconds": 25,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "smaller model",
+   "input_per_request": [
+    2214,
+    2324,
+    3002,
+    5885,
+    8708,
+    10468
+   ],
+   "missed": [],
+   "input_tokens": 32601,
+   "cache_read": 22863,
+   "output_tokens": 5243,
+   "requests": 6,
+   "cost_usd": 0.00479653,
+   "seconds": 33,
+   "tool_calls": 11
+  },
+  {
+   "scenario": "smaller model",
+   "input_per_request": [
+    2214,
+    2324,
+    3002,
+    5885,
+    8590
+   ],
+   "missed": [],
+   "input_tokens": 22015,
+   "cache_read": 16417,
+   "output_tokens": 4923,
+   "requests": 5,
+   "cost_usd": 0.0037442699999999996,
+   "seconds": 29,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "smaller model",
+   "input_per_request": [
+    2214,
+    2324,
+    3002,
+    5543,
+    8581
+   ],
+   "missed": [],
+   "input_tokens": 21664,
+   "cache_read": 16075,
+   "output_tokens": 5054,
+   "requests": 5,
+   "cost_usd": 0.00380455,
+   "seconds": 30,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "instructions + smaller model",
+   "input_per_request": [
+    2277,
+    2418,
+    3601,
+    6491,
+    8001
+   ],
+   "missed": [
+    "VLAN 30 missing"
+   ],
+   "input_tokens": 22788,
+   "cache_read": 17054,
+   "output_tokens": 2742,
+   "requests": 5,
+   "cost_usd": 0.00268734,
+   "seconds": 19,
+   "tool_calls": 9
+  },
+  {
+   "scenario": "instructions + smaller model",
+   "input_per_request": [
+    2277,
+    2422,
+    3559,
+    6365,
+    8927
+   ],
+   "missed": [],
+   "input_tokens": 23550,
+   "cache_read": 16890,
+   "output_tokens": 2957,
+   "requests": 5,
+   "cost_usd": 0.0029784,
+   "seconds": 20,
+   "tool_calls": 10
+  },
+  {
+   "scenario": "instructions + smaller model",
+   "input_per_request": [
+    2277,
+    2418,
+    3477,
+    5923,
+    7826
+   ],
+   "missed": [
+    "VLAN 30 missing"
+   ],
+   "input_tokens": 21921,
+   "cache_read": 16503,
+   "output_tokens": 2796,
+   "requests": 5,
+   "cost_usd": 0.00264563,
+   "seconds": 19,
+   "tool_calls": 9
+  }
+ ],
+ "same_request_twice": [
+  {
+   "cache_write": 1208,
+   "cache_read": 982,
+   "cost_usd": 0.005
+  },
+  {
+   "cache_write": 0,
+   "cache_read": 2190,
+   "cost_usd": 0.0003
+  }
+ ],
+ "compliance_agent": {
+  "input_tokens": 29771,
+  "output_tokens": 3317,
+  "cost_usd": 0.061,
+  "seconds": 30
+ }
+}

@@ -1,0 +1,25 @@
+# The same task done in different ways. A cheaper run only counts if it still finds both faults.
+prompt: Branch users cannot reach the servers. Find the cause.
+must_find:
+  MTU mismatch: 'MTU'
+  VLAN 30 missing: 'VLAN ?30|allowed vlan add 30'
+
+scenarios:
+  - name: baseline
+    change: nothing, the step 4 agent as it is
+    agent: network-operator
+  - name: tighter instructions
+    change: fewer requests, state before configs, short report
+    agent: network-operator-lean
+  - name: low effort
+    change: "--effort low"
+    agent: network-operator
+    effort: low
+  - name: smaller model
+    change: "--model haiku"
+    agent: network-operator
+    model: haiku
+  - name: instructions + smaller model
+    change: both of the above
+    agent: network-operator-lean
+    model: haiku

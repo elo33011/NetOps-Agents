@@ -1,4 +1,4 @@
-# NetOps-Agents: AI agents for network operations, in five steps
+# NetOps-Agents: AI agents for network operations, in five steps and an extension
 
 A proof of concept that builds up from plain Ansible playbooks to agents working together.
 Each step is a folder with its own README, an exercise and a checkpoint test.
@@ -10,6 +10,7 @@ Each step is a folder with its own README, an exercise and a checkpoint test.
 | 3 | Offer the wrapper as MCP tools | `step3_mcp/` | `make test3` |
 | 4 | Create agents that use the tools | `step4_agents/` | `make test4` |
 | 5 | Orchestrate agents so they work together | `step5_orchestration/` | `make test5` |
+| 6 | Extension: measure and reduce token usage | `step6_tokens/` | `make test6` |
 
 ```
 step 5   orchestrator: fixed order, stops for a person
