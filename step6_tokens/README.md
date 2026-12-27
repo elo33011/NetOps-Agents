@@ -12,18 +12,27 @@
 
 ## Where tokens go
 
-An agent works in rounds: the model asks for tools, the tools run, the model reads the results.
-**Every round sends the whole conversation again**, so input grows with each one. One run of
-network-operator here:
+A **request** is one call to the model. The model asks for tools, the tools run, and the results go into the
+next call. The model keeps no memory between calls, so **every request carries the whole conversation so far**,
+and input grows with each one. One run of network-operator here:
 
-| Request | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Input tokens | 2,193 | 2,279 | 2,933 | 5,814 | 8,312 |
+| Request | What the model asked for | Total input | From cache | New |
+|---|---|---|---|---|
+| 1 | List the devices | 2,193 | 982 | 1,209 |
+| 2 | Which commands each of the three devices supports | 2,279 | 2,191 | 86 |
+| 3 | First sweep: 5 commands on branch-rtr1, 8 each on dc-sw1 and leaf1 | 2,933 | 2,277 | 654 |
+| 4 | Closer look: 2 commands on branch-rtr1, 4 on dc-sw1, 8 on leaf1 | 5,708 | 2,931 | 2,775 |
+| 5 | Nothing more. It wrote the answer | 8,286 | 5,706 | 2,578 |
 
 The first request is about 2,200 tokens before anything is read: instructions and tool descriptions.
 
-**Prompt caching** makes the repeated part much cheaper, and Claude Code does it for you. The same request
-sent twice cost $0.0050 and then $0.0003, because the second read all 2,190 tokens from cache.
+**Prompt caching lowers the price, not the size.** Claude Code does it for you. Per million tokens here, normal
+input is $2.00, a cache read $0.10 and a cache write $4.00. For this run that is about $0.031 of input with
+caching against $0.043 without, roughly 28% less. The saving is much bigger when everything is already cached:
+an identical small request sent twice cost $0.0050, then $0.0003.
+
+To slow the growth: return less from each command, take fewer rounds, and do not run the same command twice.
+In this run, 7 of the 8 `leaf1` commands in request 4 had already been run in request 3.
 
 ## Measured: one task, five ways
 
