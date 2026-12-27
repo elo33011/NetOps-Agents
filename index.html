@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetOps agents in five steps</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16212c;--soft:#566573;--line:#d5dde5;--accent:#0b6bcb;--tint:#e5f0fb;--bad:#b3261e;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--card:#171f28;--ink:#e6edf3;--soft:#9fb0bf;--line:#2c3947;--accent:#58a6ff;--tint:#152a41;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{margin:0 0 4px;font-size:1.9rem;line-height:1.2}
+h2{margin:0;font-size:1.35rem}
+h3{margin:0 0 2px;font-size:1.02rem}
+p{margin:0 0 10px}
+code{font-family:var(--mono);font-size:.9em}
+.lead,.adds,.hint{color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;margin:24px 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layers button{display:grid;grid-template-columns:28px 1fr;column-gap:8px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.layers button b{grid-row:span 2;align-self:center;font-size:1.2rem;color:var(--accent)}
+.layers button small{color:var(--soft)}
+.layers button.used{background:var(--tint)}
+.layers button[aria-selected=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.base{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;text-align:center;color:var(--soft)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .dev{fill:var(--tint);stroke:var(--accent)}
+svg .link{stroke:var(--soft);stroke-width:2}
+svg .fault{fill:var(--bad);font-weight:600}
+svg .sub{fill:var(--soft);font-size:11px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 18px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow i{color:var(--soft);font-style:normal}
+.hop{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.hop.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.play{font:inherit;cursor:pointer;background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:6px 18px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.events{list-style:none;margin:0;padding:0}
+.events li{border-left:2px solid var(--line);padding:0 0 22px 18px;transition:opacity .3s}
+.events li.wait{opacity:0;visibility:hidden}
+.term{background:#0d1117;color:#d6e2ee;border-radius:8px;border-left:4px solid #3b82d6;overflow:hidden}
+.term.bad{border-left-color:#e5675d}
+.cmd{font:12.5px/1.5 var(--mono);color:#8fd18f;padding:10px 14px 0;word-break:break-all}
+pre{margin:0;padding:10px 14px;font:12.5px/1.5 var(--mono);overflow-x:auto;max-height:640px;white-space:pre-wrap;overflow-wrap:anywhere}
+.trim{font-size:11.5px;color:#8b9bab;padding:0 14px 8px}
+.say{background:var(--tint);border-radius:8px;padding:10px 14px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);margin-bottom:8px}
+.js .panel{display:none}
+.js .panel.open{display:block}
+footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+@media (max-width:760px){.top{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.events li{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI agents for network operations</h1>
+<p class="lead">From a plain Ansible playbook to agents that work together, in five steps. Each step builds on the one below it.</p>
+
+<div class="top">
+  <div>
+    <div class="layers" role="tablist" aria-label="Steps"><button role="tab" id="tab5" aria-controls="step5" data-step="5"><b>5</b><span>Orchestration</span><small>agents working together</small></button><button role="tab" id="tab4" aria-controls="step4" data-step="4"><b>4</b><span>Agent</span><small>a model that uses the tools</small></button><button role="tab" id="tab3" aria-controls="step3" data-step="3"><b>3</b><span>MCP server</span><small>the wrapper as tools</small></button><button role="tab" id="tab2" aria-controls="step2" data-step="2"><b>2</b><span>ansible-runner wrapper</span><small>allowlist and redaction</small></button><button role="tab" id="tab1" aria-controls="step1" data-step="1"><b>1</b><span>Ansible playbooks</span><small>one playbook per platform</small></button></div>
+    <div class="base" style="margin-top:6px">Lab: three simulated devices</div>
+  </div>
+  <div class="card">
+    <h3>The network and its two planted faults</h3>
+    <svg viewBox="0 0 560 190" role="img" aria-label="branch-rtr1 connects to dc-sw1, which connects to leaf1. The first link has an MTU mismatch, 1500 against 9216. On the second link leaf1 does not allow VLAN 30.">
+      <line class="link" x1="130" y1="90" x2="220" y2="90"/><line class="link" x1="340" y1="90" x2="430" y2="90"/>
+      <rect class="dev" x="10" y="64" width="120" height="52" rx="8"/><rect class="dev" x="220" y="64" width="120" height="52" rx="8"/><rect class="dev" x="430" y="64" width="120" height="52" rx="8"/>
+      <g text-anchor="middle">
+        <text x="70" y="88">branch-rtr1</text><text class="sub" x="70" y="104">Cisco IOS router</text>
+        <text x="280" y="88">dc-sw1</text><text class="sub" x="280" y="104">Cisco NX-OS switch</text>
+        <text x="490" y="88">leaf1</text><text class="sub" x="490" y="104">Arista EOS switch</text>
+        <text class="fault" x="175" y="40">MTU mismatch</text><text class="sub" x="175" y="56">1500 vs 9216</text>
+        <text class="fault" x="385" y="40">VLAN 30 missing</text><text class="sub" x="385" y="56">on leaf1's trunk</text>
+        <text class="sub" x="70" y="140">branch users</text><text class="sub" x="280" y="140">server gateways</text><text class="sub" x="490" y="140">servers</text>
+      </g>
+    </svg>
+    <p class="hint" style="margin:8px 0 0">Choose a step, then press Play to watch it happen.</p>
+  </div>
+</div>
+
+<section id="step1" class="panel" role="tabpanel" aria-labelledby="tab1"><h2>Step 1: Ansible playbooks</h2><p class="adds">A playbook logs in to a device, runs show commands and returns the output.</p><div class="bar"><div class="flow"><span class="hop">You</span><i aria-hidden="true">&rarr;</i><span class="hop">Playbook</span><i aria-hidden="true">&rarr;</i><span class="hop">SSH</span><i aria-hidden="true">&rarr;</i><span class="hop">branch-rtr1</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="1"><h3>The playbook checks the request</h3><p>Right platform for this playbook? Does every command start with <code>show</code>?</p></li><li data-hop="3"><h3>The command runs on the device</h3><p>The neighbor is stuck in <b>EXSTART</b>. That is the first planted fault.</p><div class="term"><div class="cmd">$ ansible-playbook show_cisco_ios.yml -e '{"target":"branch-rtr1","show_commands":["show ip ospf neighbor"]}'</div><pre>TASK [Refuse other platforms and anything that is not a show command] **********
+ok: [branch-rtr1]
+
+TASK [Run show commands] *******************************************************
+ok: [branch-rtr1] =&gt; (item=show ip ospf neighbor)
+
+TASK [netops_result] ***********************************************************
+ok: [branch-rtr1] =&gt; 
+    msg:
+    - |-
+        Neighbor ID     Pri   State           Dead Time   Address         Interface
+        10.255.0.2        0   EXSTART/  -     00:00:35    10.0.12.2       GigabitEthernet0/1</pre><div class="trim">PLAY header and recap left out</div></div></li><li data-hop="1"><h3>Anything else is refused</h3><p>Asked to <code>reload</code>, the playbook stops before it reaches the device.</p><div class="term bad"><div class="cmd">$ ansible-playbook show_cisco_ios.yml -e '{"target":"branch-rtr1","show_commands":["reload"]}'</div><pre>TASK [Refuse other platforms and anything that is not a show command]
+fatal: [branch-rtr1]: FAILED!
+    msg: 'Refused: wrong platform for this playbook, or a command that does not start with ''show '''</pre><div class="trim">error trace shortened</div></div></li></ol></section><section id="step2" class="panel" role="tabpanel" aria-labelledby="tab2"><h2>Step 2: ansible-runner wrapper</h2><p class="adds">Python wraps the playbooks. It decides which commands are allowed and cleans what comes back.</p><div class="bar"><div class="flow"><span class="hop">Your code</span><i aria-hidden="true">&rarr;</i><span class="hop">runner.py</span><i aria-hidden="true">&rarr;</i><span class="hop">Playbook</span><i aria-hidden="true">&rarr;</i><span class="hop">Device</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="1"><h3>Device in, platform and playbook chosen</h3><p>The caller names a device. The inventory says <code>leaf1</code> is Arista EOS, so the EOS playbook runs. The result is JSON.</p><div class="term"><div class="cmd">$ python -m step2_runner.runner run leaf1 "show interfaces trunk"</div><pre>{
+  "device": "leaf1",
+  "platform": "arista_eos",
+  "ok": true,
+  "results": [
+    {
+      "command": "show interfaces trunk",
+      "output": "Port            Mode            Status          Native vlan\nEt1             trunk           trunking        1\n\nPort            Vlans allowed\nEt1             10,20\n\nPort            Vlans in spanning tree forwarding state\nEt1             10,20"
+    }
+  ]
+}</pre></div></li><li data-hop="1"><h3>Secrets are removed</h3><p>The wrapper redacts configs and logs before anyone sees them.</p><div class="term"><div class="cmd">$ python -m step2_runner.runner run branch-rtr1 "show running-config"</div><pre>hostname branch-rtr1
+enable secret &lt;redacted&gt;
+username admin privilege 15 secret &lt;redacted&gt;
+snmp-server community &lt;redacted&gt;
+logging host 10.10.10.50
+ntp server 10.10.10.5
+tacacs-server key &lt;redacted&gt;
+interface GigabitEthernet0/1
+ description Link to dc-sw1 Eth1/1
+ ip address 10.0.12.1 255.255.255.252
+router ospf 1
+ router-id 10.255.0.1
+line vty 0 4
+ password &lt;redacted&gt;
+ transport input telnet ssh</pre><div class="trim">showing the output field only</div></div></li><li data-hop="1"><h3>Only listed commands pass</h3><p>A <code>show</code> command with a redirect would pass step 1. The allowlist refuses it before Ansible starts.</p><div class="term bad"><div class="cmd">$ python -m step2_runner.runner run branch-rtr1 "show version | redirect tftp://x/y"</div><pre>'show version | redirect tftp://x/y' is not supported on branch-rtr1.</pre><div class="trim">list of supported commands left out</div></div></li></ol></section><section id="step3" class="panel" role="tabpanel" aria-labelledby="tab3"><h2>Step 3: MCP server</h2><p class="adds">The wrapper is published as tools that any MCP client, including an AI model, can discover and call.</p><div class="bar"><div class="flow"><span class="hop">MCP client</span><i aria-hidden="true">&rarr;</i><span class="hop">MCP server</span><i aria-hidden="true">&rarr;</i><span class="hop">runner.py</span><i aria-hidden="true">&rarr;</i><span class="hop">Device</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="1"><h3>The server describes its tools</h3><p>A client asks what is available. These descriptions are all a model knows about them.</p><div class="term"><div class="cmd">$ python -m step3_mcp.client</div><pre>list_devices()
+    List the network devices and their platform.
+
+list_supported_commands(device)
+    List the show commands supported on a device. {interface} is a placeholder for an interface name such as Ethernet1/1 or GigabitEthernet0/1.
+
+run_show_commands(device, commands)
+    Run up to 8 supported show commands on one device and return their raw CLI output. Read-only. Batch related commands: each call opens one SSH session.
+
+check_compliance(device)
+    Check one device against the written standards (telnet, SNMP community, syslog, NTP sync, approved software). The verdict is computed in code.
+
+get_documented_topology()
+    The documented links between devices, to compare with what the devices report.</pre></div></li><li data-hop="3"><h3>A tool call reaches the device</h3><p>Same path as step 2, now behind a standard protocol. Note <b>MTU 9216</b>.</p><div class="term"><div class="cmd">$ python -m step3_mcp.client run_show_commands '{"device":"dc-sw1","commands":["show interface Ethernet1/1"]}'</div><pre>Ethernet1/1 is up
+admin state is up
+  Description: Link to branch-rtr1 Gi0/1
+  Internet Address is 10.0.12.2/30
+  MTU 9216 bytes, BW 10000000 Kbit, DLY 10 usec
+  full-duplex, 10 Gb/s
+  0 input error  0 CRC  0 output error  0 collision</pre><div class="trim">showing the output field only</div></div></li><li data-hop="1"><h3>Some answers are computed in code</h3><p>The compliance verdict comes from written rules, not from a model.</p><div class="term"><div class="cmd">$ python -m step3_mcp.client check_compliance '{"device":"leaf1"}'</div><pre>pass  Telnet disabled              not present
+FAIL  No default SNMP community    snmp-server community &lt;redacted&gt;
+pass  Remote syslog configured     logging host 10.10.10.50
+FAIL  Clock synchronised to NTP    unsynchronised polling server every 64 s
+pass  Approved software version    Software image version: 4.32.2F
+
+compliant: false</pre><div class="trim">shown as a table</div></div></li></ol></section><section id="step4" class="panel" role="tabpanel" aria-labelledby="tab4"><h2>Step 4: Agent</h2><p class="adds">An agent is a model with a role, instructions and a limited set of tools. It decides what to look at.</p><div class="bar"><div class="flow"><span class="hop">You</span><i aria-hidden="true">&rarr;</i><span class="hop">network-operator</span><i aria-hidden="true">&rarr;</i><span class="hop">MCP tools</span><i aria-hidden="true">&rarr;</i><span class="hop">3 devices</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="0"><h3>You describe the problem</h3><p>No device names and no commands.</p><div class="say">Branch users cannot reach the servers. Find the cause.</div></li><li data-hop="2"><h3>The agent chooses its own 10 tool calls</h3><p>It starts broad, then zooms in on the interfaces that look wrong.</p><div class="term"><pre>list_devices
+list_supported_commands  branch-rtr1
+list_supported_commands  dc-sw1
+list_supported_commands  leaf1
+run_show_commands        branch-rtr1  show ip interface brief, show ip route, show ip ospf neighbor, show running-config, show logging
+run_show_commands        dc-sw1       show ip interface brief, show ip route, show ip ospf neighbors, show running-config, show logging, show cdp neighbors, show vlan brief, show interface trunk
+run_show_commands        leaf1        show ip interface brief, show ip route, show running-config, show logging, show lldp neighbors, show vlan, show interfaces trunk, show mac address-table
+run_show_commands        branch-rtr1  show interfaces GigabitEthernet0/1, show ip ospf interface GigabitEthernet0/1
+run_show_commands        dc-sw1       show interface Ethernet1/1, show ip ospf interface Ethernet1/1, show interface Ethernet1/2, show interface counters
+run_show_commands        leaf1        show ip interface brief, show running-config, show logging, show lldp neighbors, show vlan, show interfaces trunk, show mac address-table, show interfaces counters</pre></div></li><li data-hop="1"><h3>It answers with evidence (28 seconds)</h3><p>It finds both planted faults and proposes fixes. It cannot apply them.</p><div class="term"><pre>Branch users can't reach the servers because OSPF between branch-rtr1 and dc-sw1 never comes up, due to an MTU mismatch. There is also a second fault: VLAN 30 (db) is missing from the trunk on leaf1, so fixing OSPF alone won't restore the db servers.
+
+Fault 1: MTU mismatch (blocks all branch-to-server traffic)
+
+| Device | Command | Evidence |
+|---|---|---|
+| branch-rtr1 | show interfaces Gi0/1 | MTU 1500 bytes |
+| dc-sw1 | show interface Eth1/1, show running-config | MTU 9216 bytes, mtu 9216 |
+| branch-rtr1 | show ip ospf neighbor | 10.255.0.2 ... EXSTART |
+| dc-sw1 | show ip ospf neighbors | 10.255.0.1 ... EXSTART |
+| branch-rtr1 | show logging | EXSTART to DOWN ... Too many retransmissions |
+| dc-sw1 | show logging | DBD exchange not completing, retransmitting |
+| branch-rtr1 | show ip route | Only connected routes, so no route to any 10.10.x.0/24 server subnet |
+
+Fix on dc-sw1:
+
+configure terminal
+ interface Ethernet1/1
+  mtu 1500
+
+Fault 2: VLAN 30 missing from the trunk (db servers only)
+
+- leaf1: show interfaces trunk shows only 10,20 allowed on Et1, and the config has switchport trunk allowed vlan 10,20.
+- dc-sw1: Eth1/2, the other end, allows 10,20,30 and hosts the VLAN 30 gateway (10.10.30.1).
+- leaf1 MAC table: a VLAN 30 host is learned on Et30, but no VLAN 30 MAC is learned from the uplink. VLANs 10 and 20 both have one.</pre><div class="trim">excerpt of the agent's report</div></div></li></ol></section><section id="step5" class="panel" role="tabpanel" aria-labelledby="tab5"><h2>Step 5: Orchestration</h2><p class="adds">A script decides which agent runs next, passes results along and stops for a person.</p><div class="bar"><div class="flow"><span class="hop">health-check</span><i aria-hidden="true">&rarr;</i><span class="hop">network-operator</span><i aria-hidden="true">&rarr;</i><span class="hop">pre-check</span><i aria-hidden="true">&rarr;</i><span class="hop">You</span><i aria-hidden="true">&rarr;</i><span class="hop">post-check</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="0"><h3>1. health-check finds problems</h3><p>The script takes the most severe one.</p><div class="term"><div class="cmd">$ python -m step5_orchestration.orchestrator</div><pre>=== Health
+The network is not healthy. There are two outages: OSPF between branch-rtr1 and dc-sw1 is not forming, and VLAN 30 (db) is not carried on the leaf1 to dc-sw1 trunk.
+
+CRITICAL: OSPF adjacency between branch-rtr1 Gi0/1 and dc-sw1 Eth1/1 is down (stuck in EXSTART).
+CRITICAL: VLAN 30 (db) is not allowed on the leaf1 to dc-sw1 trunk. I rate it CRITICAL because it cuts the VLAN off, although the links themselves are up.
+WARNING: leaf1 CPU is above the 75% threshold.
+WARNING: leaf1 memory is above the 75% threshold, at 80%.
+WARNING: leaf1 clock is not synchronised, which makes its log timestamps unreliable.
+WARNING: branch-rtr1 has no route to its configured NTP server, and its syslog host is in the same subnet.</pre><div class="trim">excerpt: summary and issue titles</div></div></li><li data-hop="1"><h3>2. network-operator finds the cause</h3><p>It receives that one problem and returns a proposed change.</p><div class="term"><pre>=== Diagnosis
+IP MTU mismatch on the point-to-point link between branch-rtr1 Gi0/1 and dc-sw1 Eth1/1: 1500 bytes on the router, 9216 bytes on the switch. Confidence: high.</pre><div class="trim">excerpt</div></div></li><li data-hop="2"><h3>3. change-validator reviews the plan</h3><p>The script records the device state first. The validator then says GO or NO_GO.</p><div class="term"><pre>=== Pre-check: GO
+GO. Live read-only checks match the snapshot: dc-sw1 Eth1/1 is at MTU 9216, branch-rtr1 Gi0/1 is at 1500, and the adjacency shows EXSTART on both ends. Setting Eth1/1 to 1500 addresses that mismatch. I found nothing working over this link that the change would break, and every success criterion can be observed with show commands. I made no changes.
+
+  [ok] dc-sw1 Eth1/1 matches the assumed state
+  [ok] branch-rtr1 Gi0/1 is at MTU 1500
+  [ok] Adjacency is down in the way the change describes
+  [ok] No other visible OSPF parameter mismatch
+  [ok] Eth1/1 is the link to branch-rtr1
+  [ok] The step would not break anything that works now
+  [ok] Success criteria can be checked
+  [XX] LAN and VLAN subnets are advertised in OSPF (risk, does not block the MTU fix)
+  [XX] Existing VLAN 30 trunk gap (separate from this change)
+  [ok] Rollback restores the current setting</pre><div class="trim">excerpt: verdict and check names</div></div><details><summary>Another run of the same lab stopped here with NO_GO</summary><div class="term bad"><pre>=== Pre-check: NO_GO
+NO_GO because success criterion 4 cannot be checked as written. The MTU step itself looks sound: it matches the fault, and I found nothing working now that it would break.
+
+What blocks it: criterion 4 expects O routes for "whatever dc-sw1 advertises into OSPF", but nothing I can read says what that is. The dc-sw1 running-config output shows feature ospf with no router ospf or interface OSPF statements, although OSPF is running on Eth1/1, so the output appears incomplete. If branch-rtr1 showed no O routes after the change, I could not tell a failure from "nothing is advertised".</pre><div class="trim">from a separate run; nothing was changed</div></div></details></li><li data-hop="3"><h3>4. A person makes the change</h3><p>No agent can change a device. The script waits for <code>done</code>.</p><div class="term"><pre>=== Your turn: OSPF stuck in EXSTART: set dc-sw1 Eth1/1 MTU to 1500 to match branch-rtr1
+For an engineer to apply. I have not changed anything.
+
+dc-sw1 (NX-OS):
+configure terminal
+ interface Ethernet1/1
+  mtu 1500
+ end
+
+
+Review the commands, apply them, then type 'done' (anything else stops): done</pre><div class="trim">rest of the proposal left out</div></div></li><li data-hop="4"><h3>5. change-validator checks the result</h3><p>The script compares before and after. The fix worked, but this run was <b>not passed</b>: one criterion, “stays FULL for several minutes”, could not be proven. The simulator's timers are canned and do not advance.</p><div class="term bad"><pre>=== Post-check: INCONCLUSIVE
+The MTU fix worked as far as I can see, but I can't pass the change yet because one success criterion is unproven: the neighbor staying FULL for several minutes.
+
+What's met: dc-sw1 Eth1/1 is up at MTU 1500, both ends show FULL, and all the expected OSPF routes are present. I found no lost interfaces, routes, VLANs, trunks or neighbors.
+
+What's missing: every read, both in the post-change snapshot and in my later live checks, shows the same neighbor up time and route age of 00:01:12. That proves only about 72 seconds of FULL. I can't tell why the value isn't advancing.
+
+Next step: wait a few minutes, then re-run show ip ospf neighbors and show logging on dc-sw1, and show ip ospf neighbor and show logging on branch-rtr1. It passes on this criterion if the up time is several minutes or more, the neighbor is still FULL and there are no new retransmission or DBD errors. If the up time still reads 00:01:12, check it directly on the console.
+
+  [ok] dc-sw1 Eth1/1 MTU 1500 and up
+  [ok] branch-rtr1 neighbor 10.255.0.2 FULL
+  [ok] dc-sw1 neighbor 10.255.0.1 FULL
+  [XX] Neighbor stays FULL for several minutes
+  [ok] No new retransmission or DBD errors in logs
+  [ok] branch-rtr1 OSPF routes to the three VLAN subnets
+  [ok] dc-sw1 OSPF route to 192.168.1.0/24
+  [ok] No interfaces lost
+  [ok] No VLANs or trunks lost
+  [ok] No routes or CDP neighbors lost</pre><div class="trim">excerpt: verdict and check names</div></div></li></ol></section>
+
+<footer>Output was captured from real runs against the simulator and trimmed where marked. No real network devices were used. Agent wording and verdicts differ from run to run.</footer>
+</main>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  var timers = [];
+  document.documentElement.classList.add('js');
+
+  function stop() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    [].forEach.call(document.querySelectorAll('.wait'), function (e) { e.classList.remove('wait'); });
+    [].forEach.call(document.querySelectorAll('.hop.on'), function (e) { e.classList.remove('on'); });
+  }
+
+  function open(step) {
+    stop();
+    tabs.forEach(function (t) {
+      var n = Number(t.dataset.step);
+      t.setAttribute('aria-selected', n === step);
+      t.classList.toggle('used', n < step);
+      t.tabIndex = n === step ? 0 : -1;
+    });
+    panels.forEach(function (p) { p.classList.toggle('open', p.id === 'step' + step); });
+  }
+
+  function play(panel) {
+    stop();
+    var events = [].slice.call(panel.querySelectorAll('.events > li'));
+    var hops = panel.querySelectorAll('.hop');
+    events.forEach(function (e) { e.classList.add('wait'); });
+    events.forEach(function (e, i) {
+      var target = Number(e.dataset.hop);
+      var start = i * 2600;
+      // light the hops one by one up to where this event happens, then show it
+      for (var h = 0; h <= target; h++) {
+        (function (h) {
+          timers.push(setTimeout(function () {
+            [].forEach.call(hops, function (x, j) { x.classList.toggle('on', j === h); });
+          }, start + h * 220));
+        })(h);
+      }
+      timers.push(setTimeout(function () {
+        e.classList.remove('wait');
+        if (i) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, start + target * 220 + 150));
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { open(Number(t.dataset.step)); });
+    t.addEventListener('keydown', function (k) {
+      var move = { ArrowUp: 1, ArrowDown: -1 }[k.key];
+      if (!move) return;
+      k.preventDefault();
+      var next = Math.min(5, Math.max(1, Number(t.dataset.step) + move));
+      open(next);
+      document.getElementById('tab' + next).focus();
+    });
+  });
+  panels.forEach(function (p) {
+    p.querySelector('.play').addEventListener('click', function () { play(p); });
+  });
+  open(1);
+})();
+</script>
+</body>
+</html>
