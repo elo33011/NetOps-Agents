@@ -1,0 +1,8 @@
+ansible>=15,<16
+ansible-runner>=2.4,<3
+ansible-pylibssh>=1.2
+asyncssh>=2.18
+mcp>=1.25,<2
+anthropic[mcp]>=2.25,<3
+PyYAML
+pytest

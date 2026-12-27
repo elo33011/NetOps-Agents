@@ -1,0 +1,14 @@
+id: CHG002
+title: Extend VLAN 30 (db) to leaf1
+steps: |
+  leaf1:
+    interface Ethernet1
+      switchport trunk allowed vlan add 30
+success_criteria:
+  - VLAN 30 is allowed and forwarding on the leaf1 to dc-sw1 trunk
+  - VLANs 10 and 20 keep working across the trunk
+checks:
+  - device: leaf1
+    commands: [show interfaces trunk, show vlan, show mac address-table]
+  - device: dc-sw1
+    commands: [show interface trunk, show vlan brief, show logging]

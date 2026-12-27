@@ -1,0 +1,27 @@
+# Edit to match your own standards. Patterns are regular expressions (multiline).
+approved_versions:
+  cisco_ios: ['15\.9\(3\)M']
+  cisco_nxos: ['10\.3\(4a\)', '10\.4']
+  arista_eos: ['4\.32\.']
+rules:
+  cisco_ios:
+    forbidden:
+      Telnet disabled: 'transport input .*\b(telnet|all)\b'
+      No default SNMP community: '^snmp-server community (public|private)\b'
+    required:
+      Remote syslog configured: '^logging host \S+'
+    ntp: {command: show ntp status, synced: 'Clock is synchronized'}
+  cisco_nxos:
+    forbidden:
+      Telnet disabled: '^feature telnet'
+      No default SNMP community: '^snmp-server community (public|private)\b'
+    required:
+      Remote syslog configured: '^logging server \S+'
+    ntp: {command: show ntp peer-status, synced: '^\*'}
+  arista_eos:
+    forbidden:
+      Telnet disabled: '^management telnet\n\s+no shutdown'
+      No default SNMP community: '^snmp-server community (public|private)\b'
+    required:
+      Remote syslog configured: '^logging host \S+'
+    ntp: {command: show ntp status, synced: '^synchronised'}

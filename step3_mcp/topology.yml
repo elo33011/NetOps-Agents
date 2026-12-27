@@ -1,0 +1,4 @@
+# The documented design. The topology mapper compares what devices report against this.
+links:
+  - {a: branch-rtr1, a_port: GigabitEthernet0/1, b: dc-sw1, b_port: Ethernet1/1, type: routed, mtu: 1500}
+  - {a: dc-sw1, a_port: Ethernet1/2, b: leaf1, b_port: Ethernet1, type: trunk, vlans: [10, 20, 30]}

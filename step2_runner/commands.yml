@@ -1,0 +1,54 @@
+# Allowlist used by runner.py. Anything not listed here is refused.
+# {interface} and {address} stand for an interface name and an IPv4 address.
+cisco_ios:
+  - show ip route {address}
+  - show running-config
+  - show ntp status
+  - show inventory
+  - show processes cpu
+  - show memory statistics
+  - show interfaces summary
+  - show version
+  - show ip interface brief
+  - show interfaces
+  - show interfaces {interface}
+  - show ip route
+  - show ip arp
+  - show ip ospf neighbor
+  - show ip ospf interface {interface}
+  - show cdp neighbors
+  - show logging
+cisco_nxos:
+  - show ip route {address}
+  - show running-config
+  - show ntp peer-status
+  - show inventory
+  - show system resources
+  - show interface counters
+  - show version
+  - show ip interface brief
+  - show interface
+  - show interface {interface}
+  - show interface trunk
+  - show vlan brief
+  - show ip route
+  - show ip ospf neighbors
+  - show ip ospf interface {interface}
+  - show cdp neighbors
+  - show logging
+arista_eos:
+  - show ip route {address}
+  - show running-config
+  - show ntp status
+  - show inventory
+  - show processes top once
+  - show interfaces counters
+  - show version
+  - show ip interface brief
+  - show interfaces
+  - show interfaces {interface}
+  - show interfaces trunk
+  - show vlan
+  - show mac address-table
+  - show lldp neighbors
+  - show logging

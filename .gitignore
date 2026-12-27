@@ -1,0 +1,7 @@
+.venv/
+runs/
+step4_agents/.state.json
+simulator/state.json
+__pycache__/
+.pytest_cache/
+*.zip

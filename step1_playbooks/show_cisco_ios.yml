@@ -1,0 +1,24 @@
+---
+# Run it yourself (from this folder, with the simulator running):
+#   ansible-playbook show_cisco_ios.yml -e '{"target": "branch-rtr1", "show_commands": ["show version"]}'
+- name: Read-only show commands on Cisco IOS
+  hosts: "{{ target }}"
+  gather_facts: false
+  tasks:
+    - name: Refuse other platforms and anything that is not a show command
+      ansible.builtin.assert:
+        that:
+          - "'cisco_ios' in group_names"
+          - show_commands | select('match', '^show ') | list | length == show_commands | length
+        fail_msg: "Refused: wrong platform for this playbook, or a command that does not start with 'show '"
+        quiet: true
+
+    - name: Run show commands
+      ansible.netcommon.cli_command:
+        command: "{{ item }}"
+      loop: "{{ show_commands }}"
+      register: cli
+
+    - name: netops_result
+      ansible.builtin.debug:
+        msg: "{{ cli.results | map(attribute='stdout') | list }}"
