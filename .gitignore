@@ -5,3 +5,4 @@ simulator/state.json
 __pycache__/
 .pytest_cache/
 *.zip
+step6_identity/keys/

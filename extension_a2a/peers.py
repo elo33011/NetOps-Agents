@@ -3,6 +3,7 @@
 MCP connects the model to a tool. The tool here is an A2A client, so the model decides
 when to talk to another agent and what to say.
 """
+import json
 import os
 import sys
 import uuid
@@ -43,9 +44,11 @@ async def ask_agent(name: str, message: str) -> str:
     """Send a message to another agent and wait for its answer. It remembers your earlier messages."""
     if name not in registry.AGENTS or name == ME:
         return f"No such agent. Ask one of: {', '.join(n for n in registry.AGENTS if n != ME)}"
+    token = json.loads(os.environ.get("A2A_TOKENS", "{}")).get(name)
+    if not token:
+        return f"You may not ask {name}."
     try:
-        result = await client.ask(registry.url(name), message, context_for(name), sender=ME,
-                                  hops=int(os.environ.get("A2A_HOPS", 0)) + 1)
+        result = await client.ask(registry.url(name), message, token, context_for(name))
     except Exception as error:
         return f"Could not reach {name}: {error}"
     return result["answer"] if result["state"] == "completed" else f"{name} {result['state']}: {result['answer']}"

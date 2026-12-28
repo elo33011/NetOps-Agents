@@ -13,6 +13,7 @@ import textwrap
 import httpx
 
 from extension_a2a import client, registry
+from step6_identity import identity
 
 QUESTION = "Branch users cannot reach the servers. Find the cause."
 
@@ -44,13 +45,17 @@ async def main() -> int:
     parser.add_argument("--to", default="wan-agent", choices=list(registry.AGENTS))
     args = parser.parse_args()
 
+    try:
+        token = identity.issue("operator", args.to)  # you, asking
+    except identity.Refused as refusal:
+        sys.exit(f"Refused: {refusal}")
     registry.LOG.unlink(missing_ok=True)
     servers = [subprocess.Popen([sys.executable, "-m", "extension_a2a.server", name], cwd=registry.ROOT)
                for name in registry.AGENTS]
     try:
         for name in registry.AGENTS:
             await wait_for(name)
-        task = asyncio.create_task(client.ask(registry.url(args.to), args.question))
+        task = asyncio.create_task(client.ask(registry.url(args.to), args.question, token))
         seen = 0
         while True:
             done = task.done()

@@ -1,6 +1,6 @@
 # Extension: agent to agent, with A2A (proof of concept)
 
-Optional learning after the five steps. It reuses steps 2 and 3, and nothing in steps 1 to 5 needs it.
+Optional learning after the six steps. It reuses the tools of step 3 and the identities of step 6.
 
 **Objective:** let two agents that each know only part of the network solve a fault by talking to each other.
 
@@ -15,7 +15,7 @@ In step 5 a script decides who runs and passes the results on. Here there is no 
 ```
 user ──A2A──> wan-agent ──A2A──> dc-agent
                  │                   │
-                MCP                 MCP        (step 3, limited to the agent's own devices)
+                MCP                 MCP        (step 6: limited to the agent's own devices)
                  │                   │
              branch-rtr1        dc-sw1, leaf1
 ```
@@ -25,7 +25,7 @@ instructions, tools and memory. The caller sees only what the other agent says, 
 
 | File | Purpose |
 |---|---|
-| `agents.yml` | The two agents: devices, port, description, instructions |
+| `agents.yml` | The two agents: port, description, instructions. Devices are in step 6's register |
 | `server.py` | Serves one agent over A2A: its agent card, and tasks |
 | `client.py` | Reads a card, sends a message, follows the task |
 | `peers.py` | MCP tools `list_agents` and `ask_agent`, so the model can use the client |
@@ -44,6 +44,7 @@ instructions, tools and memory. The caller sees only what the other agent says, 
 ## Try it
 
 From the lab folder, with the venv active, `make sim` running, and the `claude` CLI logged in.
+Give the agents their keys once: `python -m step6_identity.admin setup`.
 If you set the lab up before this step, run `pip install -r requirements.txt` first.
 
     python -m extension_a2a.demo                                  # ask wan-agent the lab's question
@@ -77,7 +78,8 @@ access to every device. Split agents when devices really do belong to different 
 
 ## Limits of this proof of concept
 
-- **No authentication or encryption.** The servers listen on 127.0.0.1 only. Do not expose them.
+- **Authenticated, not encrypted.** A caller sends a token signed with its own key (step 6), and the receiver
+  takes the sender's name from it, never from the message. The servers listen on 127.0.0.1 only. Do not expose them.
 - **One level of asking.** An agent that was asked cannot ask back, so two agents cannot loop.
 - **Discovery is a fixed list** of ports in `agents.yml`. The cards describe the agents; nothing finds them.
 - **Tasks and conversations are kept in memory** and are lost when a server stops.

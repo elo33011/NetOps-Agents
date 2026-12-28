@@ -20,10 +20,12 @@ test4:
 	$(PY) -m pytest -q step4_agents
 test5:
 	$(PY) -m pytest -q step5_orchestration
-# Extension and side analysis: optional, after the five steps
+test6:
+	$(PY) -m pytest -q step6_identity
+# Extension and side analysis: optional, after the steps
 test-a2a:
 	$(PY) -m pytest -q extension_a2a
 test-tokens:
 	$(PY) -m pytest -q side_token_usage
 test:
-	$(PY) -m pytest -q step1_playbooks step2_runner step3_mcp step4_agents step5_orchestration extension_a2a side_token_usage
+	$(PY) -m pytest -q step1_playbooks step2_runner step3_mcp step4_agents step5_orchestration step6_identity extension_a2a side_token_usage

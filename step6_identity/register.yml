@@ -1,0 +1,28 @@
+# The register: which identities exist, who answers for each, and what each may do.
+# The server checks this on every call. It is the authority, not the agent's instructions.
+#   devices      which devices it may touch
+#   tools        which MCP tools it may call
+#   read_config  may it run 'show running-config'?
+#   may_ask      which agents it may send A2A messages to
+.all: &all [branch-rtr1, dc-sw1, leaf1]
+.read: &read [list_devices, list_supported_commands, run_show_commands]
+.compare: &compare [list_devices, list_supported_commands, run_show_commands, get_documented_topology]
+.comply: &comply [list_devices, list_supported_commands, run_show_commands, check_compliance]
+
+operator: {kind: person, owner: you, may_ask: [wan-agent, dc-agent]}
+
+network-operator:      {owner: network-operations, devices: *all, tools: *read,    read_config: true}
+network-operator-lean: {owner: network-operations, devices: *all, tools: *read,    read_config: true}
+change-validator:      {owner: network-operations, devices: *all, tools: *read,    read_config: true}
+health-check:          {owner: network-operations, devices: *all, tools: *read,    read_config: true}
+incident-triage:       {owner: network-operations, devices: *all, tools: *read,    read_config: true}
+consistency-auditor:   {owner: network-operations, devices: *all, tools: *compare, read_config: true}
+path-tracer:           {owner: network-operations, devices: *all, tools: *compare, read_config: false}
+topology-mapper:       {owner: network-operations, devices: *all, tools: *compare, read_config: false}
+capacity-reviewer:     {owner: capacity-planning,  devices: *all, tools: *read,    read_config: false}
+compliance-checker:    {owner: security,           devices: *all, tools: *comply,  read_config: true}
+lifecycle-auditor:     {owner: asset-management,   devices: *all, tools: *comply,  read_config: false}
+
+# The two agents of the A2A extension
+wan-agent: {owner: wan-team, devices: [branch-rtr1], tools: *read, read_config: true, may_ask: [dc-agent]}
+dc-agent:  {owner: data-centre-team, devices: [dc-sw1, leaf1], tools: *read, read_config: true, may_ask: [wan-agent]}

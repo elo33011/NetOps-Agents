@@ -16,6 +16,7 @@ from a2a.types import AgentCard, Message, Part, Role, SendMessageRequest, TaskSt
 from google.protobuf.json_format import MessageToDict
 
 from extension_a2a import registry
+from step6_identity import identity
 
 TIMEOUT = 600  # an agent can take minutes to answer
 
@@ -24,16 +25,17 @@ async def card(base_url: str, http: httpx.AsyncClient) -> AgentCard:
     return await A2ACardResolver(http, base_url).get_agent_card()
 
 
-async def ask(base_url: str, text: str, context_id: str | None = None, sender: str = "user",
-              hops: int = 0, on_step=None, http: httpx.AsyncClient | None = None) -> dict:
-    """Send one message and wait for the task to end. The same context_id continues a conversation."""
+async def ask(base_url: str, text: str, token: str, context_id: str | None = None,
+              on_step=None, http: httpx.AsyncClient | None = None) -> dict:
+    """Send one message and wait for the task to end. The token says who is asking.
+    The same context_id continues a conversation."""
     own = http is None
     http = http or httpx.AsyncClient(timeout=TIMEOUT)
+    http.headers["Authorization"] = f"Bearer {token}"
     try:
         client = await create_client(base_url, ClientConfig(httpx_client=http))
         message = Message(role=Role.ROLE_USER, message_id=str(uuid.uuid4()),
                           context_id=context_id or str(uuid.uuid4()), parts=[Part(text=text)])
-        message.metadata.update({"from": sender, "hops": hops})
         result = {"state": "unknown", "answer": "", "task_id": None, "context_id": message.context_id}
         async for event in client.send_message(SendMessageRequest(message=message)):
             if event.HasField("task"):
@@ -70,7 +72,8 @@ async def main() -> int:
                     print(f"{name} is not running. Start it: python -m extension_a2a.server {name}", file=sys.stderr)
         return 0
     if len(args) == 3 and args[0] == "ask" and args[1] in registry.AGENTS:
-        result = await ask(registry.url(args[1]), args[2], on_step=lambda note: print(f"  .. {note}", flush=True))
+        result = await ask(registry.url(args[1]), args[2], identity.issue("operator", args[1]),
+                           on_step=lambda note: print(f"  .. {note}", flush=True))
         print(f"[task {result['state']}]\n{result['answer']}")
         return 0 if result["state"] == "completed" else 1
     print(__doc__)

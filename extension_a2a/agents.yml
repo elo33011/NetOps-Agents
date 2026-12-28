@@ -1,15 +1,13 @@
-# The two agents. Each one owns some devices and cannot see the others.
+# The two agents. Which devices each may see is set in step6_identity/register.yml.
 # The port doubles as the "registry": it is how agents know where to fetch each other's card.
 wan-agent:
   port: 9101
-  devices: [branch-rtr1]
   description: Owns the branch router. Troubleshoots branch routing, OSPF and interfaces.
   tags: [wan, branch, ospf]
   example: Why does the branch have no route to 10.10.10.0/24?
 
 dc-agent:
   port: 9102
-  devices: [dc-sw1, leaf1]
   description: Owns the data centre switches. Troubleshoots server VLANs, trunks and the DC side of the branch link.
   tags: [data-centre, vlan, ospf]
   example: What MTU and OSPF settings are on your link to the branch?
