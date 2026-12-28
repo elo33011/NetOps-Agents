@@ -21,6 +21,9 @@ test4:
 test5:
 	$(PY) -m pytest -q step5_orchestration
 test6:
-	$(PY) -m pytest -q step6_tokens
+	$(PY) -m pytest -q step6_a2a
+# Side analysis, not one of the steps
+test-tokens:
+	$(PY) -m pytest -q side_token_usage
 test:
-	$(PY) -m pytest -q step1_playbooks step2_runner step3_mcp step4_agents step5_orchestration step6_tokens
+	$(PY) -m pytest -q step1_playbooks step2_runner step3_mcp step4_agents step5_orchestration step6_a2a side_token_usage

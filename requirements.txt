@@ -4,5 +4,7 @@ ansible-pylibssh>=1.2
 asyncssh>=2.18
 mcp>=1.25,<2
 anthropic[mcp]>=2.25,<3
+a2a-sdk[http-server]>=1.4,<2
+uvicorn
 PyYAML
 pytest

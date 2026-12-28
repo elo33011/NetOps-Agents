@@ -1,8 +1,8 @@
 """Run one agent and count what it used.
 
-  python -m step6_tokens.meter network-operator "Branch users cannot reach the servers. Find the cause."
-  python -m step6_tokens.meter network-operator "..." --model haiku
-  python -m step6_tokens.meter network-operator "..." --effort low
+  python -m side_token_usage.meter network-operator "Branch users cannot reach the servers. Find the cause."
+  python -m side_token_usage.meter network-operator "..." --model haiku
+  python -m side_token_usage.meter network-operator "..." --effort low
 
 This calls the model, so it costs tokens. It uses your Claude Code sign-in.
 """

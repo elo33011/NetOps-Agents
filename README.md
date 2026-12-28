@@ -1,4 +1,4 @@
-# NetOps-Agents: AI agents for network operations, in five steps and an extension
+# NetOps-Agents: AI agents for network operations, in six steps
 
 A proof of concept that builds up from plain Ansible playbooks to agents working together.
 Each step is a folder with its own README, an exercise and a checkpoint test.
@@ -10,9 +10,13 @@ Each step is a folder with its own README, an exercise and a checkpoint test.
 | 3 | Offer the wrapper as MCP tools | `step3_mcp/` | `make test3` |
 | 4 | Create agents that use the tools | `step4_agents/` | `make test4` |
 | 5 | Orchestrate agents so they work together | `step5_orchestration/` | `make test5` |
-| 6 | Extension: measure and reduce token usage | `step6_tokens/` | `make test6` |
+| 6 | Let two agents talk to each other with A2A (proof of concept) | `step6_a2a/` | `make test6` |
+
+**Side analysis**, not one of the steps: [token usage and how to reduce it](side_token_usage/README.md)
+(`make test-tokens`).
 
 ```
+step 6   agent to agent (A2A)          step6_a2a/
 step 5   orchestrator: fixed order, stops for a person
 step 4   agents                        .claude/agents/
 step 3   MCP server: tools             step3_mcp/server.py
@@ -58,6 +62,8 @@ The simulator answers only the commands the lab uses. It is not a network emulat
   any such command, including `show running-config` with secrets, or one with a `| redirect` pipe.
 - The subagents in `.claude/agents/` can use only the MCP tools. Your main Claude Code session also has a
   shell, so it is not limited by this allowlist.
+- In step 6 each agent's wrapper is limited to its own devices. The A2A servers listen on this computer
+  only and have **no authentication**.
 - No tool changes device configuration.
 
 ## Using real devices

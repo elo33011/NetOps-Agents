@@ -27,4 +27,4 @@ NO_GO, or anything other than `done`, ends the run. Records are kept unencrypted
 2. At the prompt, apply the wrong change (`add-vlan30-wrong`) for the VLAN fault and watch the post-check.
 3. Read `cycle()` in `orchestrator.py`: where is each stop point?
 
-**Checkpoint:** `make test5` (needs no model). **Next:** [step 6](../step6_tokens/README.md)
+**Checkpoint:** `make test5` (needs no model). **Next:** [step 6](../step6_a2a/README.md)

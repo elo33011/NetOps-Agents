@@ -1,11 +1,11 @@
-"""Step 6 checkpoint: usage is counted correctly. No model is called."""
+"""Token analysis check: usage is counted correctly. No model is called."""
 import json
 import subprocess
 import sys
 
 from labtest import ROOT
 from step4_agents import prompts
-from step6_tokens import compare, meter
+from side_token_usage import compare, meter
 
 
 def usage(fresh, written, read):
@@ -48,6 +48,6 @@ def test_the_lean_agent_has_no_more_tools_than_the_original():
 
 
 def test_command_sizes_need_no_model():
-    out = subprocess.run([sys.executable, "-m", "step6_tokens.sizes"], cwd=ROOT,
+    out = subprocess.run([sys.executable, "-m", "side_token_usage.sizes"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
     assert "show running-config" in out and "everything" in out

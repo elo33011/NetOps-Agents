@@ -1,6 +1,6 @@
 """How much text does each command put into the model's context? No model is called.
 
-  python -m step6_tokens.sizes
+  python -m side_token_usage.sizes
 
 Start the simulator first. Token numbers are a rough guide (about 4 characters per token).
 Simulator output is tiny; a real running-config or log can be hundreds of times larger.

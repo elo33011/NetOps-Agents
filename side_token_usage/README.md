@@ -1,4 +1,4 @@
-# Step 6 (extension): token usage and optimization
+# Side analysis: token usage and optimization
 
 **Objective:** see where an agent's tokens go, and spend fewer without getting worse answers.
 
@@ -67,9 +67,9 @@ counts against your limits. Your numbers will differ: the model, its version and
 
 From the lab folder, with the venv active and the simulator running:
 
-    python -m step6_tokens.sizes                  # no model
-    python -m step6_tokens.meter network-operator "Branch users cannot reach the servers. Find the cause."
-    python -m step6_tokens.compare                # 5 runs; add --runs 3 for medians (about $0.50)
+    python -m side_token_usage.sizes                  # no model
+    python -m side_token_usage.meter network-operator "Branch users cannot reach the servers. Find the cause."
+    python -m side_token_usage.compare                # 5 runs; add --runs 3 for medians (about $0.50)
 
 `meter` and `compare` call the model.
 
@@ -80,4 +80,4 @@ From the lab folder, with the venv active and the simulator running:
 2. Add a scenario to `scenarios.yml`, for example a question that names the suspect link.
 3. In step 5, `--issue` skips the health check. How much does that save?
 
-**Checkpoint:** `make test6` (needs no model).
+**Checkpoint:** `make test-tokens` (needs no model).
