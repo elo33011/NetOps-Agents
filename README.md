@@ -12,11 +12,10 @@ Each step is a folder with its own README, an exercise and a checkpoint test.
 | 5 | Orchestrate agents so they work together | `step5_orchestration/` | `make test5` |
 | 6 | Give every agent an identity, and manage it | `step6_identity/` | `make test6` |
 
-**Extension**, optional after step 6: [let two agents talk to each other with A2A](extension_a2a/README.md)
-(`make test-a2a`).
+**Extensions**, optional after step 6:
 
-**Side analysis**, not one of the steps: [token usage and how to reduce it](side_token_usage/README.md)
-(`make test-tokens`).
+- [Let two agents talk to each other with A2A](extension_a2a/README.md) (`make test-a2a`)
+- [Measure token usage and reduce it](extension_token_usage/README.md) (`make test-tokens`)
 
 ```
 step 6   identity: who is asking       step6_identity/
@@ -66,8 +65,9 @@ The simulator answers only the commands the lab uses. It is not a network emulat
 - The subagents in `.claude/agents/` can use only the MCP tools. Your main Claude Code session also has a
   shell, so it is not limited by this allowlist.
 - **Step 6 gives each agent an identity** that limits its devices, tools and use of configuration. It applies to
-  agents started through step 6 or the A2A extension, not to steps 3 to 5 or your interactive session.
-- The A2A servers listen on this computer only. Callers must present a signed token; traffic is not encrypted.
+  agents started through step 6, not to steps 3 to 5, the extensions or your interactive session.
+- In the A2A extension each agent's wrapper is limited to its own devices. The A2A servers listen on this computer
+  only and have **no authentication**.
 - No tool changes device configuration.
 
 ## Using real devices

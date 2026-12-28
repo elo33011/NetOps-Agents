@@ -1,4 +1,6 @@
-# Side analysis: token usage and optimization
+# Extension: token usage and optimization
+
+Optional learning after the six steps.
 
 **Objective:** see where an agent's tokens go, and spend fewer without getting worse answers.
 
@@ -67,9 +69,9 @@ counts against your limits. Your numbers will differ: the model, its version and
 
 From the lab folder, with the venv active and the simulator running:
 
-    python -m side_token_usage.sizes                  # no model
-    python -m side_token_usage.meter network-operator "Branch users cannot reach the servers. Find the cause."
-    python -m side_token_usage.compare                # 5 runs; add --runs 3 for medians (about $0.50)
+    python -m extension_token_usage.sizes                  # no model
+    python -m extension_token_usage.meter network-operator "Branch users cannot reach the servers. Find the cause."
+    python -m extension_token_usage.compare                # 5 runs; add --runs 3 for medians (about $0.50)
 
 `meter` and `compare` call the model.
 

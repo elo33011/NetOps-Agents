@@ -6,9 +6,9 @@ A name is only a claim. An **identity** is a name the agent can **prove**.
 
 | Part | Question | Here |
 |---|---|---|
-| Register | Which identities exist, and who answers for each? | `register.yml`: 13 agents and you (`operator`) |
+| Register | Which identities exist, and who answers for each? | `register.yml`: the 11 lab agents |
 | Credential | How is it proved? | Each has its own key pair and signs a token that lasts 15 minutes |
-| Permission | What may it do? | Devices, tools, reading configuration, which agents it may ask |
+| Permission | What may it do? | Devices, tools, reading configuration |
 | Audit | What did it do? | `runs/audit.jsonl`: every allow and refusal |
 | Lifecycle | Can I change or stop it? | `disable`, `enable`, `rotate` |
 
@@ -37,8 +37,9 @@ run `pip install -r requirements.txt` first.
 
     python -m step6_identity.admin setup
     python -m step6_identity.admin list
-    python -m step6_identity.admin try wan-agent list_devices
-    python -m step6_identity.admin try wan-agent run_show_commands '{"device":"leaf1","commands":["show vlan"]}'
+    python -m step6_identity.admin try health-check list_devices
+    python -m step6_identity.admin try topology-mapper run_show_commands '{"device":"leaf1","commands":["show running-config"]}'
+    python -m step6_identity.admin try health-check check_compliance '{"device":"leaf1"}'
     python -m step6_identity.admin disable health-check
     python -m step6_identity.admin try health-check list_devices
     python -m step6_identity.admin enable health-check
@@ -48,25 +49,24 @@ run `pip install -r requirements.txt` first.
 
     python -m step6_identity.run topology-mapper "Map the links and compare them with the design."
 
-The audit of that run is printed at the end. The [A2A extension](../extension_a2a/README.md) uses the same
-identities: each agent proves who it is to the other.
+The audit of that run is printed at the end.
 
 ## What this does not protect
 
-- **It applies when an agent is started through this step** (or the A2A extension). Steps 3 to 5, and agents
-  you use directly in Claude Code, still use the unchecked step 3 server.
+- **It applies when an agent is started through this step.** Steps 3 to 5, the extensions, and agents you use
+  directly in Claude Code still use the unchecked step 3 server.
 - **On one computer the keys are files you can read**, and so can any program running as you, including a
   Claude Code session with a shell. This shows how identity works. It is not isolation.
 - A token can be replayed until it expires. Nothing remembers token ids.
 - The register is a file. Whoever can edit it can grant anything.
-- A2A traffic is not encrypted.
 
 In a company, an identity provider issues the credentials, keys are kept in a vault or tied to the machine,
 and the register is managed with review. The questions in the first table stay the same.
 
 ## Exercise
 
-1. Take `read_config` away from `health-check`. Run it. What does it report that it could not check?
+1. Limit `health-check` to `branch-rtr1` in the register. Try a command on `leaf1`, then run the agent. What does
+   it say it could not check?
 2. `rotate` an agent's key while a token from before is still unexpired. What happens to it?
 3. Add a new agent. Which three things does it need before it can call a tool?
 

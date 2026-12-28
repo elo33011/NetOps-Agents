@@ -8,7 +8,6 @@ import json
 import sys
 
 from extension_a2a.registry import AGENTS, CONFIG, ROOT
-from step6_identity import identity
 
 MAX_HOPS = 1  # an agent that was asked by an agent does not ask onward, so they cannot loop
 NETOPS = ["mcp__netops__list_devices", "mcp__netops__list_supported_commands", "mcp__netops__run_show_commands"]
@@ -17,14 +16,12 @@ PEERS = ["mcp__peers__list_agents", "mcp__peers__ask_agent"]
 
 def command(name: str, question: str, hops: int, context_id: str, session_id: str | None = None) -> list[str]:
     spec, may_ask = AGENTS[name], hops < MAX_HOPS
-    servers = {"netops": {"command": sys.executable, "args": ["-m", "step6_identity.server"],
-                          # the step 6 server enforces what this identity may touch, not the prompt
-                          "env": {"NETOPS_TOKEN": identity.issue(name)}}}
+    servers = {"netops": {"command": sys.executable, "args": ["-m", "step3_mcp.server"],
+                          # enforced by the step 2 wrapper, not by the prompt
+                          "env": {"NETOPS_DEVICES": ",".join(spec["devices"])}}}
     if may_ask:
-        # one token per agent it may ask, each useless anywhere else
-        tokens = {peer: identity.issue(name, peer, hop=hops + 1) for peer in identity.REGISTER[name]["may_ask"]}
         servers["peers"] = {"command": sys.executable, "args": ["-m", "extension_a2a.peers", name],
-                            "env": {"A2A_TOKENS": json.dumps(tokens), "A2A_CONTEXT": context_id}}
+                            "env": {"A2A_HOPS": str(hops), "A2A_CONTEXT": context_id}}
     tools = NETOPS + (PEERS if may_ask else [])
     prompt = CONFIG["instructions"].format(
         name=name, description=spec["description"], devices=", ".join(spec["devices"]),
@@ -48,13 +45,8 @@ def describe(block: dict) -> str:
 
 async def run(name: str, question: str, hops: int, context_id: str, session_id: str | None):
     """Yields ("step", text) while working, then ("done", result) or ("error", text)."""
-    try:
-        arguments = command(name, question, hops, context_id, session_id)
-    except identity.Refused as refusal:
-        yield "error", f"Refused: {refusal}"
-        return
     process = await asyncio.create_subprocess_exec(
-        *arguments, cwd=ROOT, limit=2**24,
+        *command(name, question, hops, context_id, session_id), cwd=ROOT, limit=2**24,
         stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
     try:
         finished = False

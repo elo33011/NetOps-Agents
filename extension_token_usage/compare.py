@@ -1,7 +1,7 @@
 """Run every scenario in scenarios.yml and compare tokens, cost and whether the answer is still right.
 
-  python -m side_token_usage.compare             # one run each
-  python -m side_token_usage.compare --runs 3    # medians of three runs, which vary a lot less
+  python -m extension_token_usage.compare             # one run each
+  python -m extension_token_usage.compare --runs 3    # medians of three runs, which vary a lot less
 
 This calls the model many times, so it costs tokens. It uses your Claude Code sign-in.
 Start the simulator first (make sim) and reset it (make reset).
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from side_token_usage import meter
+from extension_token_usage import meter
 
 HERE = Path(__file__).resolve().parent
 NUMBERS = ("input_tokens", "cache_read", "output_tokens", "requests", "tool_calls", "seconds", "cost_usd")

@@ -77,11 +77,11 @@ def _usable(name) -> None:
         raise Refused(f"{name} has no key. Run: python -m step6_identity.admin setup")
 
 
-def issue(name: str, audience: str = TOOLS, hop: int = 0, ttl: int = TTL) -> str:
+def issue(name: str, audience: str = TOOLS, ttl: int = TTL) -> str:
     """A token saying 'I am <name>', good for one service and for a short time."""
     _usable(name)
     now = int(time.time())
-    claims = {"sub": name, "aud": audience, "iat": now, "exp": now + ttl, "jti": str(uuid.uuid4()), "hop": hop}
+    claims = {"sub": name, "aud": audience, "iat": now, "exp": now + ttl, "jti": str(uuid.uuid4())}
     return jwt.encode(claims, (keys_dir() / f"{name}.key").read_bytes(), algorithm="EdDSA")
 
 

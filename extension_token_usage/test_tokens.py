@@ -5,7 +5,7 @@ import sys
 
 from labtest import ROOT
 from step4_agents import prompts
-from side_token_usage import compare, meter
+from extension_token_usage import compare, meter
 
 
 def usage(fresh, written, read):
@@ -48,6 +48,6 @@ def test_the_lean_agent_has_no_more_tools_than_the_original():
 
 
 def test_command_sizes_need_no_model():
-    out = subprocess.run([sys.executable, "-m", "side_token_usage.sizes"], cwd=ROOT,
+    out = subprocess.run([sys.executable, "-m", "extension_token_usage.sizes"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
     assert "show running-config" in out and "everything" in out

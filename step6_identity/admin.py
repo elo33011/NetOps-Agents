@@ -35,12 +35,10 @@ def status(name: str) -> str:
 
 
 def show_list() -> None:
-    print(f"{'identity':22} {'owner':19} {'status':9} {'config':7} devices / may ask")
+    print(f"{'identity':22} {'owner':19} {'status':9} {'config':7} devices")
     for name, spec in identity.REGISTER.items():
-        reach = ", ".join(spec.get("devices", [])) or "-"
-        ask = f"  asks: {', '.join(spec['may_ask'])}" if spec.get("may_ask") else ""
-        config = "-" if "devices" not in spec else "read" if spec.get("read_config") else "no"
-        print(f"{name:22} {spec['owner']:19} {status(name):9} {config:7} {reach}{ask}")
+        config = "read" if spec.get("read_config") else "no"
+        print(f"{name:22} {spec['owner']:19} {status(name):9} {config:7} {', '.join(spec['devices'])}")
 
 
 def main() -> int:
