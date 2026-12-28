@@ -1,7 +1,7 @@
 """Start both agents, ask one of them, and print the conversation between them as it happens.
 
-    python -m step6_a2a.demo
-    python -m step6_a2a.demo --to dc-agent "The db server is unreachable from the branch."
+    python -m extension_a2a.demo
+    python -m extension_a2a.demo --to dc-agent "The db server is unreachable from the branch."
 """
 import argparse
 import asyncio
@@ -12,7 +12,7 @@ import textwrap
 
 import httpx
 
-from step6_a2a import client, registry
+from extension_a2a import client, registry
 
 QUESTION = "Branch users cannot reach the servers. Find the cause."
 
@@ -45,7 +45,7 @@ async def main() -> int:
     args = parser.parse_args()
 
     registry.LOG.unlink(missing_ok=True)
-    servers = [subprocess.Popen([sys.executable, "-m", "step6_a2a.server", name], cwd=registry.ROOT)
+    servers = [subprocess.Popen([sys.executable, "-m", "extension_a2a.server", name], cwd=registry.ROOT)
                for name in registry.AGENTS]
     try:
         for name in registry.AGENTS:

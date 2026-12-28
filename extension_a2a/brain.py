@@ -7,7 +7,7 @@ import asyncio
 import json
 import sys
 
-from step6_a2a.registry import AGENTS, CONFIG, ROOT
+from extension_a2a.registry import AGENTS, CONFIG, ROOT
 
 MAX_HOPS = 1  # an agent that was asked by an agent does not ask onward, so they cannot loop
 NETOPS = ["mcp__netops__list_devices", "mcp__netops__list_supported_commands", "mcp__netops__run_show_commands"]
@@ -20,7 +20,7 @@ def command(name: str, question: str, hops: int, context_id: str, session_id: st
                           # enforced by the step 2 wrapper, not by the prompt
                           "env": {"NETOPS_DEVICES": ",".join(spec["devices"])}}}
     if may_ask:
-        servers["peers"] = {"command": sys.executable, "args": ["-m", "step6_a2a.peers", name],
+        servers["peers"] = {"command": sys.executable, "args": ["-m", "extension_a2a.peers", name],
                             "env": {"A2A_HOPS": str(hops), "A2A_CONTEXT": context_id}}
     tools = NETOPS + (PEERS if may_ask else [])
     prompt = CONFIG["instructions"].format(

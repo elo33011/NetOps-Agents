@@ -1,4 +1,6 @@
-# Step 6: agent to agent, with A2A (proof of concept)
+# Extension: agent to agent, with A2A (proof of concept)
+
+Optional learning after the five steps. It reuses steps 2 and 3, and nothing in steps 1 to 5 needs it.
 
 **Objective:** let two agents that each know only part of the network solve a fault by talking to each other.
 
@@ -44,15 +46,15 @@ instructions, tools and memory. The caller sees only what the other agent says, 
 From the lab folder, with the venv active, `make sim` running, and the `claude` CLI logged in.
 If you set the lab up before this step, run `pip install -r requirements.txt` first.
 
-    python -m step6_a2a.demo                                  # ask wan-agent the lab's question
-    python -m step6_a2a.demo --to dc-agent "The web servers cannot reach the branch. Why?"
+    python -m extension_a2a.demo                                  # ask wan-agent the lab's question
+    python -m extension_a2a.demo --to dc-agent "The web servers cannot reach the branch. Why?"
 
 To run the agents yourself, start each in its own terminal and talk to them from a third:
 
-    python -m step6_a2a.server wan-agent
-    python -m step6_a2a.server dc-agent
-    python -m step6_a2a.client cards
-    python -m step6_a2a.client ask dc-agent "What MTU is on your link to the branch?"
+    python -m extension_a2a.server wan-agent
+    python -m extension_a2a.server dc-agent
+    python -m extension_a2a.client cards
+    python -m extension_a2a.client ask dc-agent "What MTU is on your link to the branch?"
 
 ## What one run did
 
@@ -88,4 +90,4 @@ access to every device. Split agents when devices really do belong to different 
 2. Stop one server and ask the other agent the question. Does its answer say what it could not check?
 3. Add a third agent to `agents.yml`. What has to change so that each device still has one owner?
 
-**Checkpoint:** `make test6` (needs no model).
+**Checkpoint:** `make test-a2a` (needs no model).

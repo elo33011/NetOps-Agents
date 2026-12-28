@@ -36,7 +36,7 @@ def devices() -> dict[str, str]:
     """Map of device name to platform, read from the inventory."""
     children = yaml.safe_load(INVENTORY.read_text())["all"]["children"]
     found = {host: platform for platform, group in children.items() for host in group["hosts"]}
-    # NETOPS_DEVICES limits this process to some devices, so an agent sees only its own (step 6)
+    # NETOPS_DEVICES limits this process to some devices, so an agent sees only its own (A2A extension)
     scope = os.environ.get("NETOPS_DEVICES")
     if scope is None:
         return found

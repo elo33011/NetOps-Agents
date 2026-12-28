@@ -92,13 +92,13 @@ footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);paddin
 <body>
 <main>
 <h1>AI agents for network operations</h1>
-<p class="lead">From a plain Ansible playbook to agents that talk to each other, in six steps. Each step builds on the ones below it.</p>
+<p class="lead">From a plain Ansible playbook to agents that work together, in five steps. Each step builds on the ones below it.</p>
 
 <div class="top">
   <div>
-    <div class="layers" role="tablist" aria-label="Steps"><button role="tab" id="tab6" aria-controls="step6" data-step="6"><b>6</b><span>Agent to agent (A2A)</span><small>proof of concept: agents that talk</small></button><button role="tab" id="tab5" aria-controls="step5" data-step="5"><b>5</b><span>Orchestration</span><small>agents working together</small></button><button role="tab" id="tab4" aria-controls="step4" data-step="4"><b>4</b><span>Agent</span><small>a model that uses the tools</small></button><button role="tab" id="tab3" aria-controls="step3" data-step="3"><b>3</b><span>MCP server</span><small>the wrapper as tools</small></button><button role="tab" id="tab2" aria-controls="step2" data-step="2"><b>2</b><span>ansible-runner wrapper</span><small>allowlist and redaction</small></button><button role="tab" id="tab1" aria-controls="step1" data-step="1"><b>1</b><span>Ansible playbooks</span><small>one playbook per platform</small></button></div>
+    <div class="layers" role="tablist" aria-label="Steps"><button role="tab" id="tab5" aria-controls="step5" data-step="5"><b>5</b><span>Orchestration</span><small>agents working together</small></button><button role="tab" id="tab4" aria-controls="step4" data-step="4"><b>4</b><span>Agent</span><small>a model that uses the tools</small></button><button role="tab" id="tab3" aria-controls="step3" data-step="3"><b>3</b><span>MCP server</span><small>the wrapper as tools</small></button><button role="tab" id="tab2" aria-controls="step2" data-step="2"><b>2</b><span>ansible-runner wrapper</span><small>allowlist and redaction</small></button><button role="tab" id="tab1" aria-controls="step1" data-step="1"><b>1</b><span>Ansible playbooks</span><small>one playbook per platform</small></button></div>
     <div class="base" style="margin-top:6px">Lab: three simulated devices</div>
-    <div class="aside"><p>Side analysis, not one of the steps</p><div class="layers" role="tablist" aria-label="Side analysis"><button role="tab" id="tab7" aria-controls="step7" data-step="7"><b>+</b><span>Token usage</span><small>what it costs, and how to spend less</small></button></div></div>
+    <div class="aside"><p>Extension: optional, after the five steps</p><div class="layers" role="tablist" aria-label="Extension"><button role="tab" id="tab6" aria-controls="step6" data-step="6"><b>+</b><span>Agent to agent (A2A)</span><small>proof of concept: agents that talk</small></button></div></div><div class="aside"><p>Side analysis, not one of the steps</p><div class="layers" role="tablist" aria-label="Side analysis"><button role="tab" id="tab7" aria-controls="step7" data-step="7"><b>+</b><span>Token usage</span><small>what it costs, and how to spend less</small></button></div></div>
   </div>
   <div class="card">
     <h3>The network and its two planted faults</h3>
@@ -265,7 +265,7 @@ Next step: wait a few minutes, then re-run show ip ospf neighbors and show loggi
   [ok] dc-sw1 OSPF route to 192.168.1.0/24
   [ok] No interfaces lost
   [ok] No VLANs or trunks lost
-  [ok] No routes or CDP neighbors lost</pre><div class="trim">excerpt: verdict and check names</div></div></li></ol></section><section id="step6" class="panel" role="tabpanel" aria-labelledby="tab6"><h2>Step 6: Agent to agent (A2A)</h2><p class="adds">Two agents each know part of the network. No script passes results between them: the agent decides when to ask the other one. MCP connects an agent to its tools; A2A connects an agent to another agent.</p><div class="bar"><div class="flow"><span class="hop">You</span><i aria-hidden="true">&rarr;</i><span class="hop">wan-agent</span><i aria-hidden="true">&rarr;</i><span class="hop">A2A</span><i aria-hidden="true">&rarr;</i><span class="hop">dc-agent</span><i aria-hidden="true">&rarr;</i><span class="hop">Answer</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="1"><h3>Neither agent can solve it alone</h3><p>Each runs as its own A2A server and can reach only its own devices.</p><div class="scroll"><table><thead><tr><th scope="col">Agent</th><th scope="col">Sees only</th><th scope="col">Listens on</th></tr></thead><tbody><tr><th scope="row">wan-agent</th><td>branch-rtr1</td><td>127.0.0.1:9101</td></tr><tr><th scope="row">dc-agent</th><td>dc-sw1, leaf1</td><td>127.0.0.1:9102</td></tr></tbody></table></div><p class="trim2">The limit is set in the step 2 wrapper, not in the prompt. Asked for leaf1, wan-agent's wrapper answers: Unknown device 'leaf1'. Known: branch-rtr1</p></li><li data-hop="3"><h3>Each agent publishes an agent card</h3><p>It says what the agent does and where to reach it, at <code>/.well-known/agent-card.json</code>.</p><div class="term"><div class="cmd">dc-agent's card</div><pre>{
+  [ok] No routes or CDP neighbors lost</pre><div class="trim">excerpt: verdict and check names</div></div></li></ol></section><section id="step6" class="panel" role="tabpanel" aria-labelledby="tab6"><h2>Extension: Agent to agent (A2A)</h2><p class="adds">Two agents each know part of the network. No script passes results between them: the agent decides when to ask the other one. MCP connects an agent to its tools; A2A connects an agent to another agent.</p><div class="bar"><div class="flow"><span class="hop">You</span><i aria-hidden="true">&rarr;</i><span class="hop">wan-agent</span><i aria-hidden="true">&rarr;</i><span class="hop">A2A</span><i aria-hidden="true">&rarr;</i><span class="hop">dc-agent</span><i aria-hidden="true">&rarr;</i><span class="hop">Answer</span></div><button class="play">&#9654; Play</button></div><ol class="events"><li data-hop="1"><h3>Neither agent can solve it alone</h3><p>Each runs as its own A2A server and can reach only its own devices.</p><div class="scroll"><table><thead><tr><th scope="col">Agent</th><th scope="col">Sees only</th><th scope="col">Listens on</th></tr></thead><tbody><tr><th scope="row">wan-agent</th><td>branch-rtr1</td><td>127.0.0.1:9101</td></tr><tr><th scope="row">dc-agent</th><td>dc-sw1, leaf1</td><td>127.0.0.1:9102</td></tr></tbody></table></div><p class="trim2">The limit is set in the step 2 wrapper, not in the prompt. Asked for leaf1, wan-agent's wrapper answers: Unknown device 'leaf1'. Known: branch-rtr1</p></li><li data-hop="3"><h3>Each agent publishes an agent card</h3><p>It says what the agent does and where to reach it, at <code>/.well-known/agent-card.json</code>.</p><div class="term"><div class="cmd">dc-agent's card</div><pre>{
   "name": "dc-agent",
   "description": "Owns the data centre switches. Troubleshoots server VLANs, trunks and the DC side of the branch link.",
   "supportedInterfaces": [
@@ -377,7 +377,7 @@ $ check_compliance (code)
     tabs.forEach(function (t) {
       var n = Number(t.dataset.step);
       t.setAttribute('aria-selected', n === step);
-      t.classList.toggle('used', n < step && step <= 6);
+      t.classList.toggle('used', n < step && step <= 5);
       t.tabIndex = n === step ? 0 : -1;
     });
     panels.forEach(function (p) { p.classList.toggle('open', p.id === 'step' + step); });
@@ -412,7 +412,7 @@ $ check_compliance (code)
       var move = { ArrowUp: 1, ArrowDown: -1 }[k.key];
       if (!move) return;
       k.preventDefault();
-      var next = Math.min(6, Math.max(1, Number(t.dataset.step) + move));
+      var next = Math.min(5, Math.max(1, Number(t.dataset.step) + move));
       open(next);
       document.getElementById('tab' + next).focus();
     });

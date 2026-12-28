@@ -1,7 +1,7 @@
 """A2A client: read an agent's card, send it a message, follow the task.
 
-    python -m step6_a2a.client cards
-    python -m step6_a2a.client ask dc-agent "What MTU is on your link to the branch?"
+    python -m extension_a2a.client cards
+    python -m extension_a2a.client ask dc-agent "What MTU is on your link to the branch?"
 """
 import asyncio
 import json
@@ -15,7 +15,7 @@ from a2a.helpers import get_artifact_text, get_message_text
 from a2a.types import AgentCard, Message, Part, Role, SendMessageRequest, TaskState
 from google.protobuf.json_format import MessageToDict
 
-from step6_a2a import registry
+from extension_a2a import registry
 
 TIMEOUT = 600  # an agent can take minutes to answer
 
@@ -67,7 +67,7 @@ async def main() -> int:
                 try:
                     print(json.dumps(MessageToDict(await card(registry.url(name), http)), indent=2))
                 except AgentCardResolutionError:
-                    print(f"{name} is not running. Start it: python -m step6_a2a.server {name}", file=sys.stderr)
+                    print(f"{name} is not running. Start it: python -m extension_a2a.server {name}", file=sys.stderr)
         return 0
     if len(args) == 3 and args[0] == "ask" and args[1] in registry.AGENTS:
         result = await ask(registry.url(args[1]), args[2], on_step=lambda note: print(f"  .. {note}", flush=True))

@@ -1,4 +1,4 @@
-"""Step 6 checkpoint: discovery, messaging and limits work. No model is called."""
+"""Extension checkpoint: discovery, messaging and limits work. No model is called."""
 import asyncio
 import json
 
@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from step2_runner import runner
-from step6_a2a import brain, client, registry, server
+from extension_a2a import brain, client, registry, server
 
 
 def test_an_agent_is_limited_to_its_own_devices(monkeypatch):

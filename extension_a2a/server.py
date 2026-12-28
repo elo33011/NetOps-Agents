@@ -1,6 +1,6 @@
 """Serve one agent over A2A: an agent card to discover it, JSON-RPC to send it tasks.
 
-    python -m step6_a2a.server wan-agent
+    python -m extension_a2a.server wan-agent
 """
 import json
 import sys
@@ -17,7 +17,7 @@ from a2a.types import (AgentCapabilities, AgentCard, AgentInterface, AgentSkill,
 from google.protobuf.json_format import MessageToDict
 from starlette.applications import Starlette
 
-from step6_a2a import brain, registry
+from extension_a2a import brain, registry
 
 
 def card(name: str) -> AgentCard:
@@ -86,6 +86,6 @@ def app(name: str, run=brain.run) -> Starlette:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in registry.AGENTS:
-        sys.exit(f"Usage: python -m step6_a2a.server <{' | '.join(registry.AGENTS)}>")
+        sys.exit(f"Usage: python -m extension_a2a.server <{' | '.join(registry.AGENTS)}>")
     # Local only: this proof of concept has no authentication
     uvicorn.run(app(sys.argv[1]), host="127.0.0.1", port=registry.AGENTS[sys.argv[1]]["port"], log_level="warning")

@@ -10,7 +10,7 @@ import uuid
 import httpx
 from mcp.server.fastmcp import FastMCP
 
-from step6_a2a import client, registry
+from extension_a2a import client, registry
 
 ME = sys.argv[1] if len(sys.argv) > 1 else ""
 mcp = FastMCP("peers", log_level="WARNING")
