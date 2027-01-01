@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NetOps agents, step by step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#16212c;--soft:#566573;--line:#d5dde5;--accent:#0b6bcb;--tint:#e5f0fb;--bad:#b3261e;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--card:#171f28;--ink:#e6edf3;--soft:#9fb0bf;--line:#2c3947;--accent:#58a6ff;--tint:#152a41;--bad:#ff8a80}}
+:root{--bg:#f4f7fc;--card:#fff;--ink:#17202e;--soft:#566275;--line:#dbe2ee;--accent:#2563eb;--tint:#eef2fa;--bad:#b3261e;
+  --c1:#2563eb;--c2:#7c3aed;--c3:#059669;--c4:#d97706;--c5:#db2777;--c6:#0891b2;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
 main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
@@ -49,7 +52,6 @@ tr.wrong .ok{color:var(--bad);font-weight:600}
 .stack i{display:block;height:100%}
 .stack i:last-child{border-radius:0 4px 4px 0}
 .old{background:#2a78d6}.new{background:#eb6834}
-@media (prefers-color-scheme:dark){.old{background:#3987e5}.new{background:#d95926}}
 .key{display:block;margin-top:4px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 0}
 .key i.new{margin-left:16px}
@@ -129,15 +131,68 @@ summary{cursor:pointer;color:var(--accent);margin-bottom:8px}
 footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
 @media (max-width:760px){.top{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.events li{transition:none}}
+/* theme */
+body{font:16px/1.55 var(--sans)}
+main{max-width:1040px;padding:0 20px 50px}
+.hero{padding:44px 0 0}
+.kicker{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 10px;background:linear-gradient(90deg,var(--c1),var(--c2) 45%,var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rainbow{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6));margin:14px 0 18px;max-width:420px}
+.lead{font-size:18px;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 6px}
+.fact{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font-size:26px;line-height:1.1;color:var(--c)}
+.fact span{font-size:13px;color:var(--soft)}
+.card{border-radius:12px;border-top:4px solid var(--c,var(--c1))}
+.top>.card{--c:var(--c2)}
+.note{background:#fffaf0;border:1px solid #f3dfb5;border-left:5px solid var(--c4);border-radius:10px;padding:12px 16px}
+[data-step="1"],#step1{--c:var(--c1)}
+[data-step="2"],#step2{--c:var(--c2)}
+[data-step="3"],#step3{--c:var(--c3)}
+[data-step="4"],#step4{--c:var(--c4)}
+[data-step="5"],#step5{--c:var(--c5)}
+[data-step="6"],#step6{--c:var(--c6)}
+[data-step="7"],#step7,[data-step="8"],#step8{--c:var(--soft)}
+.layers button{border-top:4px solid var(--c);border-radius:12px}
+.layers button b{color:var(--c)}
+.layers button.used{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.layers button[aria-selected=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.base{border-radius:12px}
+.panel{border-top:4px solid var(--c);padding-top:20px}
+.panel h2{font-size:26px;color:var(--c)}
+.events li,.how>li{border-left-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.play,.hop.on,.views button[aria-pressed=true]{color:#fff}
+.play{border-radius:10px}
+.views{border-radius:10px}
+.chart,.scroll{border-radius:12px}
+th,td{padding:10px 14px;vertical-align:top}
+thead th{font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);background:#f8fafd}
+.report thead th{text-transform:none}
+code{font:500 13px var(--mono);background:var(--tint);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+pre code,.term code{background:none;padding:0}
+.term{background:#0f1626;color:#d7e0f3;border-radius:12px}
+.file{border-bottom-color:#1d2842}
+.say{border-left:5px solid var(--c1);border-radius:10px}
+.examples details{border-top:4px solid var(--c4);border-radius:12px}
 </style>
 </head>
 <body>
 <main>
-<h1>AI agents for network operations</h1>
-<p class="lead">From 0 to 100%, in six steps.</p>
+<header class="hero">
+  <div class="kicker">Proof of concept · simulated network lab</div>
+  <h1>AI agents for network operations</h1>
+  <div class="rainbow"></div>
+  <p class="lead">From 0 to 100%, in six steps.</p>
+  <div class="facts">
+    <div class="fact" style="--c:var(--c1)"><b>6</b><span>steps to follow, in order</span></div>
+    <div class="fact" style="--c:var(--c2)"><b>3</b><span>simulated devices: Cisco IOS, Cisco NX-OS, Arista EOS</span></div>
+    <div class="fact" style="--c:var(--c5)"><b>2</b><span>pre-existing problems to find</span></div>
+    <div class="fact" style="--c:var(--c6)"><b>2</b><span>extensions for further interest</span></div>
+  </div>
+</header>
 <section class="card intro" aria-label="Introduction">
   <p>This page shows how to build AI agents for network operations, starting from nothing. You begin with a network device and a command, and finish with agents that troubleshoot the network, work together and each have an identity. You do not need to know anything about AI agents to start.</p>
-  <p><b>The lab network is a simulated topology with two pre-existing problems.</b> It has three devices: a router (branch-rtr1) and two switches (dc-sw1 and leaf1). The problems are an MTU mismatch between branch-rtr1 and dc-sw1, and VLAN 30 missing from the leaf1 trunk. Branch users cannot reach the servers, and the agents have to find out why.</p>
+  <p class="note"><b>The lab network is a simulated topology with two pre-existing problems.</b> It has three devices: a router (branch-rtr1) and two switches (dc-sw1 and leaf1). The problems are an MTU mismatch between branch-rtr1 and dc-sw1, and VLAN 30 missing from the leaf1 trunk. Branch users cannot reach the servers, and the agents have to find out why.</p>
   <p><b>Follow the steps from 1 to 6, in order.</b> Each one builds on the one before.</p>
   <ol><li><button type="button" data-go="1">Ansible playbooks</button>: read information from a network device with show commands.</li><li><button type="button" data-go="2">Wrapper</button>: allow only approved commands and remove secrets.</li><li><button type="button" data-go="3">MCP server</button>: turn that wrapper into tools a model can call.</li><li><button type="button" data-go="4">Agents</button>: a model decides what to check and explains what it found.</li><li><button type="button" data-go="5">Orchestration</button>: agents work in order, and a person decides on changes.</li><li><button type="button" data-go="6">Identity</button>: know which agent is asking, limit what it may do, and switch it off.</li></ol>
   <p>In every step, <b>What happens</b> shows a real run and its output, and <b>How it works</b> shows the code behind it.</p>
