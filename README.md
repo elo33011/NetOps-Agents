@@ -64,6 +64,8 @@ The simulator answers only the commands the lab uses. It is not a network emulat
   any such command, including `show running-config` with secrets, or one with a `| redirect` pipe.
 - The subagents in `.claude/agents/` can use only the MCP tools. Your main Claude Code session also has a
   shell, so it is not limited by this allowlist.
+  `CLAUDE.md` tells it to stay inside this project and hand requests to a subagent. That is an instruction,
+  not a lock.
 - **Step 6 gives each agent an identity** that limits its devices, tools and use of configuration. It applies to
   agents started through step 6, not to steps 3 to 5, the extensions or your interactive session.
 - In the A2A extension each agent's wrapper is limited to its own devices. The A2A servers listen on this computer
