@@ -12,7 +12,7 @@ Optional learning after the six steps.
 | 2. Prompt caching | `caching.py` | Input cost $0.0564 → $0.0283; whole run $0.0797 → $0.0651 |
 | 3. Classify and route to a model and effort | `router.py`, `routes.yml` | Five questions: $0.1350 → $0.0645, all still right |
 | 4. Caveman prompts | `caveman.py`, `caveman/` | Agent text: 2,190 → 2,086 tokens per request. With `CLAUDE.md`: 3,202 → 2,690 |
-| 5. Load tool definitions when needed | `lazy_tools.py`, `many_tools.py` | First request 5,870 → 3,292 tokens, but a longer job cost more: $0.0459 → $0.0710 |
+| 5. Load tool definitions when needed | `lazy_tools.py`, `many_tools.py` | First request 5,870 → 3,292 tokens, but a longer job cost more: $0.0405 → $0.0556 |
 | 6. Package questions into fewer calls | `batch.py` | Three related questions: $0.0969 → $0.0499 |
 
 Also here: `sizes.py` (how much text each command returns, no model), `compare.py` with `scenarios.yml`
@@ -26,8 +26,8 @@ Read them with these limits in mind:
 - **Caveman agent instructions changed little.** They are a small part of each request, and the difference in
   cost on the real task was lost in the variation between runs.
 - **Delayed tool loading usually cost more here.** It saved only when nothing was cached yet
-  ($0.0262 → $0.0176, one run each). With 41 small tools, an extra request costs more than
-  resending cached definitions. Far more tools were not tested.
+  ($0.0262 → $0.0176, one run each). Fetching a definition takes a whole extra request, and its
+  output tokens cost 100 times as much as cached input. Far more tools were not tested.
 - **In a fault hunt, all-tools-loaded stopped after the first fault 3 times out of 3.** The two did different
   work, so `lazy_tools.py` now uses a task that names the facts wanted.
 - **Batching two unrelated jobs also cost less** ($0.1368 → $0.0815), but only 1 run in 3 was
@@ -59,6 +59,21 @@ an identical small request sent twice cost $0.0050, then $0.0003.
 
 To slow the growth: return less from each command, take fewer rounds, and do not run the same command twice.
 In this run, 7 of the 8 `leaf1` commands in request 4 had already been run in request 3.
+
+## Delayed tool loading, in detail
+
+What is involved: the `netmany` MCP server (`many_tools.py`, one tool for each device and show command),
+Claude Code's built-in `ToolSearch`, the `ENABLE_TOOL_SEARCH` setting (the only difference between the two
+variants) and `meter.py`. "What software version does leaf1 run?", cached:
+
+| Request | All tools loaded | Loaded when needed |
+|---|---|---|
+| 1 | show_version_on_leaf1, $0.0010 | ToolSearch, for 1 definition, $0.0010 |
+| 2 | nothing: it wrote the answer, $0.0015 | show_version_on_leaf1, $0.0008 |
+| 3 |  | nothing: it wrote the answer, $0.0012 |
+| Total | $0.0025 | $0.0030 |
+
+The page shows the same for a longer job, and the sum of tokens times price that explains it.
 
 ## An earlier test: one task, five ways
 

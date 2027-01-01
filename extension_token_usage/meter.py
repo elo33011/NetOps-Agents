@@ -55,6 +55,7 @@ def kinds(usage: dict) -> dict:
 def parse(stream: str) -> dict:
     """Turn Claude Code's stream-json output into one record of what the run used."""
     requests, tool_calls, result_chars, final, model, current = {}, [], 0, None, "", None
+    asked = {}  # message id -> the tools that request asked for
     for line in stream.splitlines():
         event = json.loads(line)
         kind = event.get("type")
@@ -70,8 +71,11 @@ def parse(stream: str) -> dict:
             message = event["message"]
             # One model request appears as several events (one per block) with the same id.
             requests.setdefault(message["id"], kinds(message["usage"]))
-            tool_calls += [block["name"].removeprefix("mcp__netops__")
-                           for block in message["content"] if block["type"] == "tool_use"]
+            for block in message["content"]:
+                if block["type"] == "tool_use":
+                    name = block["name"].split("__")[-1]
+                    tool_calls.append(name)
+                    asked.setdefault(message["id"], []).append({"tool": name, "arguments": block.get("input", {})})
         elif kind == "user" and isinstance(event["message"]["content"], list):
             for block in event["message"]["content"]:
                 if block.get("type") == "tool_result":
@@ -87,7 +91,7 @@ def parse(stream: str) -> dict:
     fresh = sum(m["inputTokens"] for m in per_model)
     written = sum(m["cacheCreationInputTokens"] for m in per_model)
     read = sum(m["cacheReadInputTokens"] for m in per_model)
-    each = [request | {"cost": cost(model, request)} for request in requests.values()]
+    each = [request | {"cost": cost(model, request), "asked": asked.get(key, [])} for key, request in requests.items()]
     return {
         "model": model,
         "input_tokens": fresh + written + read,

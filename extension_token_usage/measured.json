@@ -674,6 +674,26 @@
      "correct": 3,
      "runs": 3,
      "first_request": 5870,
+     "trace": [
+      {
+       "asked": "show_version_on_leaf1",
+       "search": false,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 5868,
+       "output": 41,
+       "cost_usd": 0.001001
+      },
+      {
+       "asked": "nothing: it wrote the answer",
+       "search": false,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 6078,
+       "output": 85,
+       "cost_usd": 0.001462
+      }
+     ],
      "cold_cost": 0.026167,
      "warm_cost": 0.002463
     },
@@ -681,38 +701,143 @@
      "name": "one question: loaded when needed",
      "model": "claude-sonnet-5-6",
      "input_tokens": 10466,
-     "output_tokens": 196,
+     "output_tokens": 195,
      "requests": 3,
-     "cost_usd": 0.0030218000000000003,
+     "cost_usd": 0.0030118000000000002,
      "correct": 3,
      "runs": 3,
      "first_request": 3292,
+     "trace": [
+      {
+       "asked": "ToolSearch, for 1 definition",
+       "search": true,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 3290,
+       "output": 69,
+       "cost_usd": 0.001023
+      },
+      {
+       "asked": "show_version_on_leaf1",
+       "search": false,
+       "new": 4,
+       "cache_write": 0,
+       "cache_read": 3478,
+       "output": 41,
+       "cost_usd": 0.000766
+      },
+      {
+       "asked": "nothing: it wrote the answer",
+       "search": false,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 3690,
+       "output": 85,
+       "cost_usd": 0.001223
+      }
+     ],
      "cold_cost": 0.017603,
-     "warm_cost": 0.003022
+     "warm_cost": 0.003012
     }
    ],
    "several_facts": [
     {
      "name": "several facts: all 41 tools loaded",
      "model": "claude-sonnet-5-6",
-     "input_tokens": 27121,
-     "output_tokens": 2655,
+     "input_tokens": 27100,
+     "output_tokens": 2845,
      "requests": 3,
-     "cost_usd": 0.0458863,
+     "cost_usd": 0.0404774,
      "correct": 3,
      "runs": 3,
-     "first_request": 5946
+     "first_request": 5946,
+     "trace": [
+      {
+       "asked": "12 show tools at once",
+       "search": false,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 5944,
+       "output": 538,
+       "cost_usd": 0.005978
+      },
+      {
+       "asked": "8 show tools at once",
+       "search": false,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 9385,
+       "output": 414,
+       "cost_usd": 0.005083
+      },
+      {
+       "asked": "nothing: it wrote the answer",
+       "search": false,
+       "new": 2,
+       "cache_write": 2386,
+       "cache_read": 9385,
+       "output": 1893,
+       "cost_usd": 0.029417
+      }
+     ]
     },
     {
      "name": "several facts: loaded when needed",
      "model": "claude-sonnet-5-6",
-     "input_tokens": 37307,
-     "output_tokens": 3443,
+     "input_tokens": 38794,
+     "output_tokens": 3750,
      "requests": 5,
-     "cost_usd": 0.07102710000000001,
+     "cost_usd": 0.0555606,
      "correct": 3,
      "runs": 3,
-     "first_request": 3368
+     "first_request": 3368,
+     "trace": [
+      {
+       "asked": "ToolSearch, for 12 definitions",
+       "search": true,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 3366,
+       "output": 380,
+       "cost_usd": 0.004141
+      },
+      {
+       "asked": "12 show tools at once",
+       "search": false,
+       "new": 4,
+       "cache_write": 0,
+       "cache_read": 5048,
+       "output": 538,
+       "cost_usd": 0.005893
+      },
+      {
+       "asked": "ToolSearch, for 8 definitions",
+       "search": true,
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 8491,
+       "output": 487,
+       "cost_usd": 0.005723
+      },
+      {
+       "asked": "8 show tools at once",
+       "search": false,
+       "new": 4,
+       "cache_write": 1319,
+       "cache_read": 8491,
+       "output": 335,
+       "cost_usd": 0.009483
+      },
+      {
+       "asked": "nothing: it wrote the answer",
+       "search": false,
+       "new": 2,
+       "cache_write": 2309,
+       "cache_read": 9810,
+       "output": 2010,
+       "cost_usd": 0.030321
+      }
+     ]
     }
    ],
    "fault_hunt": [
