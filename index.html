@@ -139,10 +139,7 @@ main{max-width:1040px;padding:0 20px 50px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 10px;background:linear-gradient(90deg,var(--c1),var(--c2) 45%,var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
 .rainbow{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6));margin:14px 0 18px;max-width:420px}
 .lead{font-size:18px;margin:0}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 6px}
-.fact{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
-.fact b{display:block;font-size:26px;line-height:1.1;color:var(--c)}
-.fact span{font-size:13px;color:var(--soft)}
+.hero+.intro{margin-top:22px}
 .card{border-radius:12px;border-top:4px solid var(--c,var(--c1))}
 .top>.card{--c:var(--c2)}
 .note{background:#fffaf0;border:1px solid #f3dfb5;border-left:5px solid var(--c4);border-radius:10px;padding:12px 16px}
@@ -183,12 +180,6 @@ pre code,.term code{background:none;padding:0}
   <h1>AI agents for network operations</h1>
   <div class="rainbow"></div>
   <p class="lead">From 0 to 100%, in six steps.</p>
-  <div class="facts">
-    <div class="fact" style="--c:var(--c1)"><b>6</b><span>steps to follow, in order</span></div>
-    <div class="fact" style="--c:var(--c2)"><b>3</b><span>simulated devices: Cisco IOS, Cisco NX-OS, Arista EOS</span></div>
-    <div class="fact" style="--c:var(--c5)"><b>2</b><span>pre-existing problems to find</span></div>
-    <div class="fact" style="--c:var(--c6)"><b>2</b><span>extensions for further interest</span></div>
-  </div>
 </header>
 <section class="card intro" aria-label="Introduction">
   <p>This page shows how to build AI agents for network operations, starting from nothing. You begin with a network device and a command, and finish with agents that troubleshoot the network, work together and each have an identity. You do not need to know anything about AI agents to start.</p>
