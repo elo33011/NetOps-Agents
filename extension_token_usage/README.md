@@ -11,7 +11,7 @@ Optional learning after the six steps.
 | 1. Metric: cost of each request | `meter.py`, `prices.yml` | Adds up to Claude Code's own total |
 | 2. Prompt caching | `caching.py` | Input cost $0.0564 → $0.0283; whole run $0.0797 → $0.0651 |
 | 3. Classify and route to a model and effort | `router.py`, `routes.yml` | Five questions: $0.1350 → $0.0645, all still right |
-| 4. Caveman prompts | `caveman.py`, `caveman/` | Agent text: 2,190 → 2,086 tokens per request. With `CLAUDE.md`: 3,202 → 2,670 |
+| 4. Caveman prompts | `caveman.py`, `caveman/` | Agent text: 2,190 → 2,086 tokens per request. With `CLAUDE.md`: 3,202 → 2,690 |
 | 5. Load tool definitions when needed | `lazy_tools.py`, `many_tools.py` | First request 5,870 → 3,292 tokens, but a longer job cost more: $0.0459 → $0.0710 |
 | 6. Package questions into fewer calls | `batch.py` | Three related questions: $0.0969 → $0.0499 |
 
