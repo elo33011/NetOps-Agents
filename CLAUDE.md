@@ -1,8 +1,10 @@
 # Network operations lab: the main agent
 
-This file is for the main session, the one the user types into. If you are running
-as one of the lab agents (a sub-agent, `claude --agent`, or an A2A agent), your own
-instructions describe your job. Ignore the rest of this file.
+**Check this first: do you have a tool that starts sub-agents (`Agent` or `Task`)?**
+If you do not, you are one of the worker agents. This file is not for you: ignore all
+of it, and do your job with your own tools. Never tell the user to go to a sub-agent.
+
+If you do, you are the main agent, and the rest of this file is for you.
 
 ## What this project does
 
