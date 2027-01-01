@@ -193,8 +193,8 @@ pre code,.term code{background:none;padding:0}
 
 <div class="top">
   <div>
-    <div class="layers" role="tablist" aria-label="Steps"><button role="tab" id="tab6" aria-controls="step6" data-step="6"><b>6</b><span>Agent identity</span><small>who is asking, and may they?</small></button><button role="tab" id="tab5" aria-controls="step5" data-step="5"><b>5</b><span>Orchestration</span><small>agents working together</small></button><button role="tab" id="tab4" aria-controls="step4" data-step="4"><b>4</b><span>Agent</span><small>a model that uses the tools</small></button><button role="tab" id="tab3" aria-controls="step3" data-step="3"><b>3</b><span>MCP server</span><small>the wrapper as tools</small></button><button role="tab" id="tab2" aria-controls="step2" data-step="2"><b>2</b><span>ansible-runner wrapper</span><small>allowlist and redaction</small></button><button role="tab" id="tab1" aria-controls="step1" data-step="1"><b>1</b><span>Ansible playbooks</span><small>one playbook per platform</small></button></div>
-    <div class="base" style="margin-top:6px">Lab: three simulated devices</div>
+    <div class="base" style="margin-bottom:6px">Lab: three simulated devices</div>
+    <div class="layers" role="tablist" aria-label="Steps"><button role="tab" id="tab1" aria-controls="step1" data-step="1"><b>1</b><span>Ansible playbooks</span><small>one playbook per platform</small></button><button role="tab" id="tab2" aria-controls="step2" data-step="2"><b>2</b><span>ansible-runner wrapper</span><small>allowlist and redaction</small></button><button role="tab" id="tab3" aria-controls="step3" data-step="3"><b>3</b><span>MCP server</span><small>the wrapper as tools</small></button><button role="tab" id="tab4" aria-controls="step4" data-step="4"><b>4</b><span>Agent</span><small>a model that uses the tools</small></button><button role="tab" id="tab5" aria-controls="step5" data-step="5"><b>5</b><span>Orchestration</span><small>agents working together</small></button><button role="tab" id="tab6" aria-controls="step6" data-step="6"><b>6</b><span>Agent identity</span><small>who is asking, and may they?</small></button></div>
     <div class="aside"><p>Extensions: optional, after the six steps</p><div class="layers" role="tablist" aria-label="Extensions"><button role="tab" id="tab7" aria-controls="step7" data-step="7"><b>+</b><span>Agent to agent (A2A)</span><small>proof of concept: agents that talk</small></button><button role="tab" id="tab8" aria-controls="step8" data-step="8"><b>+</b><span>Token usage</span><small>what it costs, and how to spend less</small></button></div></div>
   </div>
   <div class="card">
@@ -211,7 +211,7 @@ pre code,.term code{background:none;padding:0}
         <text class="sub" x="70" y="140">branch users</text><text class="sub" x="280" y="140">server gateways</text><text class="sub" x="490" y="140">servers</text>
       </g>
     </svg>
-    <p class="hint" style="margin:8px 0 0">Choose a step in the stack: step 1 is at the bottom.</p>
+    <p class="hint" style="margin:8px 0 0">Choose a step. Start with step 1, at the top of the list.</p>
   </div>
 </div>
 
@@ -1153,7 +1153,7 @@ sizes.py     how big is each command's output?   (no model)</pre></div><ol class
   tabs.forEach(function (t) {
     t.addEventListener('click', function () { open(Number(t.dataset.step)); });
     t.addEventListener('keydown', function (k) {
-      var move = { ArrowUp: 1, ArrowDown: -1 }[k.key];
+      var move = { ArrowDown: 1, ArrowUp: -1 }[k.key];
       if (!move) return;
       k.preventDefault();
       var next = Math.min(6, Math.max(1, Number(t.dataset.step) + move));
