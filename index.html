@@ -116,6 +116,11 @@ summary{cursor:pointer;color:var(--accent);margin-bottom:8px}
 .report ul{margin:0 0 10px;padding-left:20px}
 .report .scroll,.report .term{margin-bottom:10px}
 .report .keep{white-space:pre;overflow-wrap:normal}
+.intro{margin-top:16px}
+.intro ol{margin:0 0 10px;padding-left:22px}
+.intro li{margin-bottom:2px}
+.intro button{font:inherit;cursor:pointer;background:none;border:0;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.intro .trim2{margin-bottom:0}
 .js .howview{display:none}
 .js.showhow .howview{display:block}
 .js.showhow .whatview,.js.showhow .play,.js.showhow .flow{display:none}
@@ -129,7 +134,15 @@ footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);paddin
 <body>
 <main>
 <h1>AI agents for network operations</h1>
-<p class="lead">From a plain Ansible playbook to agents that work together, in six steps. Each step builds on the ones below it.</p>
+<p class="lead">From 0 to 100%, in six steps.</p>
+<section class="card intro" aria-label="Introduction">
+  <p>This page shows how to build AI agents for network operations, starting from nothing. You begin with a network device and a command, and finish with agents that troubleshoot the network, work together and each have an identity. You do not need to know anything about AI agents to start.</p>
+  <p><b>Follow the steps from 1 to 6, in order.</b> Each one builds on the one before.</p>
+  <ol><li><button type="button" data-go="1">Ansible playbooks</button>: read information from a network device with show commands.</li><li><button type="button" data-go="2">Wrapper</button>: allow only approved commands and remove secrets.</li><li><button type="button" data-go="3">MCP server</button>: turn that wrapper into tools a model can call.</li><li><button type="button" data-go="4">Agents</button>: a model decides what to check and explains what it found.</li><li><button type="button" data-go="5">Orchestration</button>: agents work in order, and a person decides on changes.</li><li><button type="button" data-go="6">Identity</button>: know which agent is asking, limit what it may do, and switch it off.</li></ol>
+  <p>In every step, <b>What happens</b> shows a real run and its output, and <b>How it works</b> shows the code behind it.</p>
+  <p><b>Want to go further?</b> After step 6, read the two extensions: <button type="button" data-go="7">agent to agent communication (A2A)</button> and <button type="button" data-go="8">token usage and how to reduce it</button>.</p>
+  <p class="trim2">Everything runs against three simulated devices, and the agents can only read from them. 100% here means the whole path as a working proof of concept, not a system ready for production.</p>
+</section>
 
 <div class="top">
   <div>
@@ -151,7 +164,7 @@ footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);paddin
         <text class="sub" x="70" y="140">branch users</text><text class="sub" x="280" y="140">server gateways</text><text class="sub" x="490" y="140">servers</text>
       </g>
     </svg>
-    <p class="hint" style="margin:8px 0 0">Choose a step. <b>What happens</b> plays a real run; <b>How it works</b> shows the code behind it.</p>
+    <p class="hint" style="margin:8px 0 0">Choose a step in the stack: step 1 is at the bottom.</p>
   </div>
 </div>
 
@@ -1081,6 +1094,13 @@ sizes.py     how big is each command's output?   (no model)</pre></div><ol class
   examples.forEach(function (d) {
     d.addEventListener('toggle', function () {
       all.textContent = examples.some(function (x) { return !x.open; }) ? 'Show all' : 'Hide all';
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+    b.addEventListener('click', function () {
+      var step = b.dataset.go;
+      open(Number(step));
+      document.getElementById('step' + step).scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
   tabs.forEach(function (t) {
