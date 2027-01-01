@@ -25,6 +25,7 @@ def one_by_one(questions: list) -> dict:
     total = {key: sum(r[key] for r in runs) for key in TOTALS}
     return total | {"model": runs[0]["model"], "input_per_request": runs[0]["input_per_request"],
                     "missed": [m for r in runs for m in r["missed"]],
+                    "per_request": [q | {"question": n} for n, r in enumerate(runs, 1) for q in r["per_request"]],
                     "answer": "\n\n".join(r["answer"] for r in runs)}
 
 

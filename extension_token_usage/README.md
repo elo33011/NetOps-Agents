@@ -13,7 +13,7 @@ Optional learning after the six steps.
 | 3. Classify and route to a model and effort | `router.py`, `routes.yml` | Five questions: $0.1350 → $0.0645, all still right |
 | 4. Caveman prompts | `caveman.py`, `caveman/` | Agent text: 2,190 → 2,086 tokens per request. With `CLAUDE.md`: 3,202 → 2,690 |
 | 5. Load tool definitions when needed | `lazy_tools.py`, `many_tools.py` | First request 5,870 → 3,292 tokens, but a longer job cost more: $0.0405 → $0.0556 |
-| 6. Package questions into fewer calls | `batch.py` | Three related questions: $0.0969 → $0.0499 |
+| 6. Package questions into fewer calls | `batch.py` | Three related questions: $0.0913 → $0.0667 (an earlier run: $0.0969 → $0.0499) |
 
 Also here: `sizes.py` (how much text each command returns, no model), `compare.py` with `scenarios.yml`
 (an earlier five-way test), `report.py` (shared by the scripts), `measured.json` (the numbers) and the

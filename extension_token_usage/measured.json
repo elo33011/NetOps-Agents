@@ -870,24 +870,219 @@
     {
      "name": "3 related questions: one at a time",
      "model": "claude-sonnet-5-6",
-     "input_tokens": 56076,
-     "output_tokens": 5944,
+     "input_tokens": 56869,
+     "output_tokens": 5875,
      "requests": 15,
-     "cost_usd": 0.0968851,
+     "cost_usd": 0.09133329999999999,
      "correct": 3,
      "runs": 3,
-     "first_request": 2182
+     "first_request": 2182,
+     "earlier_cost_usd": 0.0968851,
+     "trace": [
+      {
+       "question": 1,
+       "asked": "the list of devices",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2180,
+       "output": 34,
+       "cost_usd": 0.000562
+      },
+      {
+       "question": 1,
+       "asked": "supported commands, 3 devices",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2266,
+       "output": 182,
+       "cost_usd": 0.002051
+      },
+      {
+       "question": 1,
+       "asked": "show commands, 3 calls",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2920,
+       "output": 257,
+       "cost_usd": 0.002866
+      },
+      {
+       "question": 1,
+       "asked": "nothing: it wrote the answer",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 3817,
+       "output": 247,
+       "cost_usd": 0.002856
+      },
+      {
+       "question": 2,
+       "asked": "the list of devices",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2185,
+       "output": 34,
+       "cost_usd": 0.000562
+      },
+      {
+       "question": 2,
+       "asked": "supported commands, 3 devices",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2271,
+       "output": 182,
+       "cost_usd": 0.002051
+      },
+      {
+       "question": 2,
+       "asked": "show commands, 3 calls",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2925,
+       "output": 296,
+       "cost_usd": 0.003256
+      },
+      {
+       "question": 2,
+       "asked": "nothing: it wrote the answer",
+       "new": 2,
+       "cache_write": 1995,
+       "cache_read": 2925,
+       "output": 1302,
+       "cost_usd": 0.021296
+      },
+      {
+       "question": 3,
+       "asked": "the list of devices",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2188,
+       "output": 34,
+       "cost_usd": 0.000563
+      },
+      {
+       "question": 3,
+       "asked": "supported commands, 3 devices",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2274,
+       "output": 182,
+       "cost_usd": 0.002051
+      },
+      {
+       "question": 3,
+       "asked": "show commands, 3 calls",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 2928,
+       "output": 296,
+       "cost_usd": 0.003257
+      },
+      {
+       "question": 3,
+       "asked": "show commands, 2 calls",
+       "new": 2,
+       "cache_write": 0,
+       "cache_read": 4700,
+       "output": 416,
+       "cost_usd": 0.004634
+      },
+      {
+       "question": 3,
+       "asked": "show commands, 1 call",
+       "new": 2,
+       "cache_write": 1310,
+       "cache_read": 4700,
+       "output": 183,
+       "cost_usd": 0.007544
+      },
+      {
+       "question": 3,
+       "asked": "show commands, 2 calls",
+       "new": 2,
+       "cache_write": 974,
+       "cache_read": 6010,
+       "output": 874,
+       "cost_usd": 0.013241
+      },
+      {
+       "question": 3,
+       "asked": "nothing: it wrote the answer",
+       "new": 2,
+       "cache_write": 1865,
+       "cache_read": 6984,
+       "output": 1638,
+       "cost_usd": 0.024542
+      }
+     ]
     },
     {
      "name": "3 related questions: one message",
      "model": "claude-sonnet-5-6",
-     "input_tokens": 28266,
-     "output_tokens": 3459,
+     "input_tokens": 28446,
+     "output_tokens": 3599,
      "requests": 6,
-     "cost_usd": 0.0499194,
+     "cost_usd": 0.066659,
      "correct": 3,
      "runs": 3,
-     "first_request": 2227
+     "first_request": 2227,
+     "earlier_cost_usd": 0.0499194,
+     "trace": [
+      {
+       "question": null,
+       "asked": "the list of devices",
+       "new": 2,
+       "cache_write": 1243,
+       "cache_read": 982,
+       "output": 34,
+       "cost_usd": 0.005414
+      },
+      {
+       "question": null,
+       "asked": "supported commands, 3 devices",
+       "new": 2,
+       "cache_write": 86,
+       "cache_read": 2225,
+       "output": 182,
+       "cost_usd": 0.00239
+      },
+      {
+       "question": null,
+       "asked": "show commands, 3 calls",
+       "new": 2,
+       "cache_write": 654,
+       "cache_read": 2311,
+       "output": 305,
+       "cost_usd": 0.005901
+      },
+      {
+       "question": null,
+       "asked": "show commands, 3 calls",
+       "new": 2,
+       "cache_write": 2170,
+       "cache_read": 2965,
+       "output": 785,
+       "cost_usd": 0.016831
+      },
+      {
+       "question": null,
+       "asked": "show commands, 1 call",
+       "new": 2,
+       "cache_write": 2137,
+       "cache_read": 5135,
+       "output": 188,
+       "cost_usd": 0.010946
+      },
+      {
+       "question": null,
+       "asked": "nothing: it wrote the answer",
+       "new": 2,
+       "cache_write": 1254,
+       "cache_read": 7272,
+       "output": 1943,
+       "cost_usd": 0.025177
+      }
+     ]
     }
    ],
    "2 unrelated jobs": [
