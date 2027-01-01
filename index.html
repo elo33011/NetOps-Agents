@@ -137,11 +137,12 @@ footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);paddin
 <p class="lead">From 0 to 100%, in six steps.</p>
 <section class="card intro" aria-label="Introduction">
   <p>This page shows how to build AI agents for network operations, starting from nothing. You begin with a network device and a command, and finish with agents that troubleshoot the network, work together and each have an identity. You do not need to know anything about AI agents to start.</p>
+  <p><b>The lab network is a simulated topology with two pre-existing problems.</b> It has three devices: a router (branch-rtr1) and two switches (dc-sw1 and leaf1). The problems are an MTU mismatch between branch-rtr1 and dc-sw1, and VLAN 30 missing from the leaf1 trunk. Branch users cannot reach the servers, and the agents have to find out why.</p>
   <p><b>Follow the steps from 1 to 6, in order.</b> Each one builds on the one before.</p>
   <ol><li><button type="button" data-go="1">Ansible playbooks</button>: read information from a network device with show commands.</li><li><button type="button" data-go="2">Wrapper</button>: allow only approved commands and remove secrets.</li><li><button type="button" data-go="3">MCP server</button>: turn that wrapper into tools a model can call.</li><li><button type="button" data-go="4">Agents</button>: a model decides what to check and explains what it found.</li><li><button type="button" data-go="5">Orchestration</button>: agents work in order, and a person decides on changes.</li><li><button type="button" data-go="6">Identity</button>: know which agent is asking, limit what it may do, and switch it off.</li></ol>
   <p>In every step, <b>What happens</b> shows a real run and its output, and <b>How it works</b> shows the code behind it.</p>
   <p><b>Want to go further?</b> After step 6, read the two extensions: <button type="button" data-go="7">agent to agent communication (A2A)</button> and <button type="button" data-go="8">token usage and how to reduce it</button>.</p>
-  <p class="trim2">Everything runs against three simulated devices, and the agents can only read from them. 100% here means the whole path as a working proof of concept, not a system ready for production.</p>
+  <p class="trim2">No real devices are involved, and the agents can only read. 100% here means the whole path as a working proof of concept, not a system ready for production.</p>
 </section>
 
 <div class="top">
@@ -151,7 +152,7 @@ footer{color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);paddin
     <div class="aside"><p>Extensions: optional, after the six steps</p><div class="layers" role="tablist" aria-label="Extensions"><button role="tab" id="tab7" aria-controls="step7" data-step="7"><b>+</b><span>Agent to agent (A2A)</span><small>proof of concept: agents that talk</small></button><button role="tab" id="tab8" aria-controls="step8" data-step="8"><b>+</b><span>Token usage</span><small>what it costs, and how to spend less</small></button></div></div>
   </div>
   <div class="card">
-    <h3>The network and its two planted faults</h3>
+    <h3>The lab network and its two pre-existing problems</h3>
     <svg viewBox="0 0 560 190" role="img" aria-label="branch-rtr1 connects to dc-sw1, which connects to leaf1. The first link has an MTU mismatch, 1500 against 9216. On the second link leaf1 does not allow VLAN 30.">
       <line class="link" x1="130" y1="90" x2="220" y2="90"/><line class="link" x1="340" y1="90" x2="430" y2="90"/>
       <rect class="dev" x="10" y="64" width="120" height="52" rx="8"/><rect class="dev" x="220" y="64" width="120" height="52" rx="8"/><rect class="dev" x="430" y="64" width="120" height="52" rx="8"/>
