@@ -407,5 +407,388 @@
   "input": 2.0,
   "cache_read": 0.1,
   "cache_write": 4.0
+ },
+ "techniques": {
+  "caching": [
+   {
+    "name": "caching off",
+    "model": "claude-sonnet-5-6",
+    "input_tokens": 30558,
+    "output_tokens": 3065,
+    "requests": 6,
+    "cost_usd": 0.079676,
+    "correct": 2,
+    "runs": 3,
+    "first_request": 2193,
+    "input_cost": 0.05637,
+    "output_cost": 0.028303,
+    "input_cost_per_1k": 0.002
+   },
+   {
+    "name": "caching on",
+    "model": "claude-sonnet-5-6",
+    "input_tokens": 30939,
+    "output_tokens": 3653,
+    "requests": 6,
+    "cost_usd": 0.0651414,
+    "correct": 3,
+    "runs": 3,
+    "first_request": 2193,
+    "input_cost": 0.028311,
+    "output_cost": 0.036413,
+    "input_cost_per_1k": 0.000841
+   }
+  ],
+  "one_metered_run": {
+   "table": "request     new  to cache  from cache  output    cost $\n      1       2         0       2,191      34   0.00056\n      2       2         0       2,277     182   0.00205\n      3       2         0       2,931     404   0.00434\n      4       2     2,982       2,931     426   0.01649\n      5       2     2,165       5,913     623   0.01549\n      6       2     1,062       8,078     169   0.00675\n      7       2       436       9,140   1,755   0.02021\n    all                                         0.06588   Claude Code's own total: 0.06588",
+   "requests": 7
+  },
+  "router": {
+   "levels": {
+    "lookup": {
+     "meaning": "one fact or one value to read, from one device or from each",
+     "model": "haiku",
+     "effort": "low"
+    },
+    "check": {
+     "meaning": "a yes or no check of a known rule or state across devices",
+     "model": "haiku",
+     "effort": "medium"
+    },
+    "diagnose": {
+     "meaning": "something is broken or unexplained and the cause must be found",
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "total": {
+    "one_model": 0.1350193,
+    "routed": 0.06447027999999999
+   },
+   "rows": [
+    {
+     "ask": "What software version does leaf1 run?",
+     "level": "lookup",
+     "picked_as_expected": 3,
+     "runs": 3,
+     "one_model": {
+      "name": "one model for all",
+      "model": "claude-sonnet-5-6",
+      "input_tokens": 7154,
+      "output_tokens": 264,
+      "requests": 3,
+      "cost_usd": 0.0050321,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2185
+     },
+     "routed": {
+      "name": "routed",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 9825,
+      "output_tokens": 280,
+      "requests": 4,
+      "cost_usd": 0.00033680000000000006,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2206
+     },
+     "classify_cost_usd": 9e-05
+    },
+    {
+     "ask": "What is the MTU on dc-sw1 Ethernet1/1?",
+     "level": "lookup",
+     "picked_as_expected": 3,
+     "runs": 3,
+     "one_model": {
+      "name": "one model for all",
+      "model": "claude-sonnet-5-6",
+      "input_tokens": 7292,
+      "output_tokens": 353,
+      "requests": 3,
+      "cost_usd": 0.004270599999999999,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2197
+     },
+     "routed": {
+      "name": "routed",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 9975,
+      "output_tokens": 540,
+      "requests": 4,
+      "cost_usd": 0.00046892000000000006,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2218
+     },
+     "classify_cost_usd": 9e-05
+    },
+    {
+     "ask": "Is Telnet disabled on every device?",
+     "level": "check",
+     "picked_as_expected": 3,
+     "runs": 3,
+     "one_model": {
+      "name": "one model for all",
+      "model": "claude-sonnet-5-6",
+      "input_tokens": 11898,
+      "output_tokens": 1749,
+      "requests": 4,
+      "cost_usd": 0.0253626,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2187
+     },
+     "routed": {
+      "name": "routed",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 11739,
+      "output_tokens": 1984,
+      "requests": 4,
+      "cost_usd": 0.0015712,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2208
+     },
+     "classify_cost_usd": 9.4e-05
+    },
+    {
+     "ask": "Is every OSPF neighbor in the FULL state?",
+     "level": "check",
+     "picked_as_expected": 3,
+     "runs": 3,
+     "one_model": {
+      "name": "one model for all",
+      "model": "claude-sonnet-5-6",
+      "input_tokens": 19755,
+      "output_tokens": 2485,
+      "requests": 5,
+      "cost_usd": 0.0431052,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2192
+     },
+     "routed": {
+      "name": "routed",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 16558,
+      "output_tokens": 2910,
+      "requests": 5,
+      "cost_usd": 0.00216125,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2213
+     },
+     "classify_cost_usd": 9.6e-05
+    },
+    {
+     "ask": "Branch users cannot reach the servers. Find the cause.",
+     "level": "diagnose",
+     "picked_as_expected": 3,
+     "runs": 3,
+     "one_model": {
+      "name": "one model for all",
+      "model": "claude-sonnet-5-6",
+      "input_tokens": 22619,
+      "output_tokens": 3211,
+      "requests": 5,
+      "cost_usd": 0.057248799999999996,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2193
+     },
+     "routed": {
+      "name": "routed",
+      "model": "claude-sonnet-5-6",
+      "input_tokens": 29690,
+      "output_tokens": 3377,
+      "requests": 6,
+      "cost_usd": 0.05993211,
+      "correct": 3,
+      "runs": 3,
+      "first_request": 2193
+     },
+     "classify_cost_usd": 0.000123
+    }
+   ]
+  },
+  "caveman": {
+   "sizes": [
+    {
+     "name": "full instructions",
+     "characters": 814,
+     "input_tokens": 2190
+    },
+    {
+     "name": "caveman instructions",
+     "characters": 415,
+     "input_tokens": 2086
+    },
+    {
+     "name": "full instructions + CLAUDE.md",
+     "characters": 3774,
+     "input_tokens": 3202
+    },
+    {
+     "name": "full instructions + caveman CLAUDE.md",
+     "characters": 2033,
+     "input_tokens": 2670
+    }
+   ],
+   "task": [
+    {
+     "name": "full instructions",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 22420,
+     "output_tokens": 3246,
+     "requests": 5,
+     "cost_usd": 0.0630414,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 2193
+    },
+    {
+     "name": "caveman instructions",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 29561,
+     "output_tokens": 3064,
+     "requests": 6,
+     "cost_usd": 0.0528582,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 2089
+    }
+   ]
+  },
+  "lazy_tools": {
+   "tools": 41,
+   "one_question": [
+    {
+     "name": "one question: all 41 tools loaded",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 11950,
+     "output_tokens": 126,
+     "requests": 2,
+     "cost_usd": 0.0024626,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 5870,
+     "cold_cost": 0.026167,
+     "warm_cost": 0.002463
+    },
+    {
+     "name": "one question: loaded when needed",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 10466,
+     "output_tokens": 196,
+     "requests": 3,
+     "cost_usd": 0.0030218000000000003,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 3292,
+     "cold_cost": 0.017603,
+     "warm_cost": 0.003022
+    }
+   ],
+   "several_facts": [
+    {
+     "name": "several facts: all 41 tools loaded",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 27121,
+     "output_tokens": 2655,
+     "requests": 3,
+     "cost_usd": 0.0458863,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 5946
+    },
+    {
+     "name": "several facts: loaded when needed",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 37307,
+     "output_tokens": 3443,
+     "requests": 5,
+     "cost_usd": 0.07102710000000001,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 3368
+    }
+   ],
+   "fault_hunt": [
+    {
+     "name": "investigation: all 41 tools loaded",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 24709,
+     "output_tokens": 2496,
+     "requests": 3,
+     "cost_usd": 0.031084399999999998,
+     "correct": 0,
+     "runs": 3,
+     "first_request": 5878
+    },
+    {
+     "name": "investigation: loaded when needed",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 44013,
+     "output_tokens": 3677,
+     "requests": 5,
+     "cost_usd": 0.0768178,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 3300
+    }
+   ]
+  },
+  "batch": {
+   "3 related questions": [
+    {
+     "name": "3 related questions: one at a time",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 56076,
+     "output_tokens": 5944,
+     "requests": 15,
+     "cost_usd": 0.0968851,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 2182
+    },
+    {
+     "name": "3 related questions: one message",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 28266,
+     "output_tokens": 3459,
+     "requests": 6,
+     "cost_usd": 0.0499194,
+     "correct": 3,
+     "runs": 3,
+     "first_request": 2227
+    }
+   ],
+   "2 unrelated jobs": [
+    {
+     "name": "2 unrelated jobs: one at a time",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 71786,
+     "output_tokens": 7340,
+     "requests": 13,
+     "cost_usd": 0.1367886,
+     "correct": 1,
+     "runs": 3,
+     "first_request": 2193
+    },
+    {
+     "name": "2 unrelated jobs: one message",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 33776,
+     "output_tokens": 4421,
+     "requests": 6,
+     "cost_usd": 0.081477,
+     "correct": 1,
+     "runs": 3,
+     "first_request": 2223
+    }
+   ]
+  }
  }
 }

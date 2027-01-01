@@ -1,0 +1,14 @@
+# Each level of request, and the model and effort it is sent to.
+levels:
+  lookup:   {meaning: "one fact or one value to read, from one device or from each", model: haiku, effort: low}
+  check:    {meaning: "a yes or no check of a known rule or state across devices",  model: haiku, effort: medium}
+  diagnose: {meaning: "something is broken or unexplained and the cause must be found", model: sonnet, effort: medium}
+
+questions:
+  - {ask: "What software version does leaf1 run?", level: lookup, must_find: {version: "4\\.32\\.2"}}
+  - {ask: "What is the MTU on dc-sw1 Ethernet1/1?", level: lookup, must_find: {mtu: "9216"}}
+  - {ask: "Is Telnet disabled on every device?", level: check, must_find: {"router allows telnet": "branch-rtr1"}}
+  - {ask: "Is every OSPF neighbor in the FULL state?", level: check, must_find: {"not full": "EXSTART"}}
+  - ask: "Branch users cannot reach the servers. Find the cause."
+    level: diagnose
+    must_find: {"MTU mismatch": "MTU", "VLAN 30 missing": "VLAN ?30|allowed vlan add 30"}

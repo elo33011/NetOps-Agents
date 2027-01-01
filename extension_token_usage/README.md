@@ -4,13 +4,37 @@ Optional learning after the six steps.
 
 **Objective:** see where an agent's tokens go, and spend fewer without getting worse answers.
 
-| File | Purpose |
-|---|---|
-| `meter.py` | Runs one agent and reports tokens per request, cache use, cost and time |
-| `compare.py`, `scenarios.yml` | The same task done in different ways, side by side |
-| `sizes.py` | How much text each command returns (no model) |
-| `measured.json` | The numbers below |
-| `.claude/agents/network-operator-lean.md` | network-operator with tighter instructions |
+## Six techniques
+
+| Technique | Script | Measured here |
+|---|---|---|
+| 1. Metric: cost of each request | `meter.py`, `prices.yml` | Adds up to Claude Code's own total |
+| 2. Prompt caching | `caching.py` | Input cost $0.0564 → $0.0283; whole run $0.0797 → $0.0651 |
+| 3. Classify and route to a model and effort | `router.py`, `routes.yml` | Five questions: $0.1350 → $0.0645, all still right |
+| 4. Caveman prompts | `caveman.py`, `caveman/` | Agent text: 2,190 → 2,086 tokens per request. With `CLAUDE.md`: 3,202 → 2,670 |
+| 5. Load tool definitions when needed | `lazy_tools.py`, `many_tools.py` | First request 5,870 → 3,292 tokens, but a longer job cost more: $0.0459 → $0.0710 |
+| 6. Package questions into fewer calls | `batch.py` | Three related questions: $0.0969 → $0.0499 |
+
+Also here: `sizes.py` (how much text each command returns, no model), `compare.py` with `scenarios.yml`
+(an earlier five-way test), `report.py` (shared by the scripts), `measured.json` (the numbers) and the
+`network-operator-lean` agent.
+
+Medians of 3 runs, at list price, on the simulator. Its outputs are tiny, so take the figures as examples.
+
+Read them with these limits in mind:
+
+- **Caveman agent instructions changed little.** They are a small part of each request, and the difference in
+  cost on the real task was lost in the variation between runs.
+- **Delayed tool loading usually cost more here.** It saved only when nothing was cached yet
+  ($0.0262 → $0.0176, one run each). With 41 small tools, an extra request costs more than
+  resending cached definitions. Far more tools were not tested.
+- **In a fault hunt, all-tools-loaded stopped after the first fault 3 times out of 3.** The two did different
+  work, so `lazy_tools.py` now uses a task that names the facts wanted.
+- **Batching two unrelated jobs also cost less** ($0.1368 → $0.0815), but only 1 run in 3 was
+  right either way. With large outputs, every later request would carry both jobs.
+- **The answer checks are shallow.** They look for key facts, not for a wise fix.
+
+Measured runs leave `CLAUDE.md` out (`--settings` with `claudeMdExcludes`). Your own session still loads it.
 
 ## Where tokens go
 
@@ -36,7 +60,7 @@ an identical small request sent twice cost $0.0050, then $0.0003.
 To slow the growth: return less from each command, take fewer rounds, and do not run the same command twice.
 In this run, 7 of the 8 `leaf1` commands in request 4 had already been run in request 3.
 
-## Measured: one task, five ways
+## An earlier test: one task, five ways
 
 "Branch users cannot reach the servers. Find the cause." Medians of 3 runs each.
 
@@ -71,9 +95,16 @@ From the lab folder, with the venv active and the simulator running:
 
     python -m extension_token_usage.sizes                  # no model
     python -m extension_token_usage.meter network-operator "Branch users cannot reach the servers. Find the cause."
-    python -m extension_token_usage.compare                # 5 runs; add --runs 3 for medians (about $0.50)
+    python -m extension_token_usage.caching --runs 3
+    python -m extension_token_usage.router "What software version does leaf1 run?"
+    python -m extension_token_usage.router --compare --runs 3
+    python -m extension_token_usage.caveman --runs 3
+    python -m extension_token_usage.lazy_tools --runs 3
+    python -m extension_token_usage.batch --runs 3
+    python -m extension_token_usage.compare --runs 3       # the earlier five-way test
 
-`meter` and `compare` call the model.
+All but `sizes` call the model. Running every comparison with `--runs 3` is well over a hundred model requests,
+a few dollars at list price. Leave out `--runs` for one run each.
 
 ## Exercise
 
