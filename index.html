@@ -129,6 +129,17 @@ summary{cursor:pointer;color:var(--accent);margin-bottom:8px}
 .events ul{margin:6px 0 10px;padding-left:20px}
 .events ul li{border:0;padding:0;margin:3px 0;opacity:1}
 .events details .scroll{margin-bottom:10px}
+.author{margin:28px 0 8px}
+.author h2{font-size:26px;font-weight:600;margin:0 0 10px}
+.abox{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:4px solid var(--c2)}
+.avatar{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 22px var(--mono);background:linear-gradient(135deg,var(--c1),var(--c2) 55%,var(--c5))}
+.abox h3{margin:0 0 8px;font-size:20px}
+.abox .role{color:var(--c2);font-weight:500;margin:2px 0 8px}
+.abox p{margin:0 0 10px;max-width:62ch}
+.abox .own{font-size:13px;color:var(--soft)}
+.li{display:inline-block;background:#0a66c2;color:#fff!important;text-decoration:none;font-weight:600;border-radius:8px;padding:9px 16px}
+.li:hover{background:#004182}
+@media(max-width:560px){.abox{flex-direction:column}}
 .js .howview{display:none}
 .js.showhow .howview{display:block}
 .js.showhow .whatview,.js.showhow .play,.js.showhow .flow{display:none}
@@ -1208,6 +1219,18 @@ caching.py     router.py     caveman.py     lazy_tools.py     batch.py</pre></di
 <span class="l"><span class="ln">36</span>    used[<span class="s">"missed"</span>] = report.missed(used[<span class="s">"answer"</span>], {k: v <span class="k">for</span> _, found <span class="k">in</span> questions <span class="k">for</span> k, v <span class="k">in</span> found.items()})</span>
 <span class="l"><span class="ln">37</span>    <span class="k">return</span> used</span></pre></div></li></ol></div></section>
 
+<section class="author" id="author" aria-labelledby="hau">
+  <h2 id="hau">About the author</h2>
+  <div class="abox">
+    <div class="avatar" aria-hidden="true">EL</div>
+    <div>
+      <h3>Eddie Lo</h3>
+      <p>Has spent more than two decades designing and operating network infrastructure. Manages the operation of global network infrastructure across a broad range of networking disciplines. Specialises in network automation, DevOps tooling and infrastructure governance, with global and regional experience in the financial services sector. Writes for network engineers on modernising network infrastructure stacks.</p>
+      <p><a class="li" href="https://www.linkedin.com/in/loedd/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></p>
+      <div class="own">The views expressed here are my own.</div>
+    </div>
+  </div>
+</section>
 <footer>Output was captured from real runs against the simulator and trimmed where marked. No real network devices were used. Agent wording and verdicts differ from run to run. Code excerpts are copied from the project files, with their line numbers; highlighted lines are the ones that matter.</footer>
 </main>
 <script>
